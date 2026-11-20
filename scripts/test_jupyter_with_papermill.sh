@@ -213,14 +213,7 @@ function _get_source_of_truth_filepath()
                 filename="jupyter-${notebook_id}-gpu-${file_suffix}"
             fi
             ;;
-        *$jupyter_universal_notebook_id*)
-            # universal's cuda variant ships in a dedicated -gpu- ImageStream
-            filename="jupyter-${accelerator_flavor:+"$accelerator_flavor"-}${notebook_id}-${file_suffix}"
-            if [ "${accelerator_flavor}" = 'cuda' ]; then
-                filename="jupyter-${notebook_id}-gpu-${file_suffix}"
-            fi
-            ;;
-        *$jupyter_datascience_notebook_id* | *$jupyter_trustyai_notebook_id*)
+        *$jupyter_datascience_notebook_id* | *$jupyter_trustyai_notebook_id* | *$jupyter_universal_notebook_id*)
             filename="jupyter-${notebook_id}-${file_suffix}"
             ;;
         *llmcompressor*)
@@ -353,9 +346,7 @@ function _papermill_exit_is_kernel_signal_eperm()
 {
     local log_file="${1:-}"
     [[ -n "${log_file}" && -f "${log_file}" ]] || return 1
-    # kill(2) reports this as EPERM, which Python renders as Errno 1. Keep
-    # Errno 13 as a fallback for older/runtime-specific error formatting.
-    grep -q -e 'PermissionError: \[Errno 1\] Operation not permitted' -e 'PermissionError: \[Errno 13\] Permission denied' "${log_file}" \
+    grep -q 'PermissionError: \[Errno 13\] Permission denied' "${log_file}" \
         && grep -q 'os\.kill(self\.pid, sig)' "${log_file}" \
         && grep -q 'Ran .* tests in .*OK' "${log_file}" \
         && ! grep -q -e 'PapermillExecutionError' -e 'CellExecutionError' -e 'FAILED (' "${log_file}"
@@ -573,20 +564,15 @@ accelerator_flavor=$(_get_accelerator_flavor "${test_target}")
 root_repo_directory=$(readlink -f "$(git rev-parse --show-toplevel)")
 
 kbin=$(readlink -f "${root_repo_directory}/bin/kubectl")
+if ! [ -e "${kbin}" ]; then
+    printf "%s" "missing bin/kubectl"
+    exit 1
+fi
+
 yqbin=$(readlink -f "${root_repo_directory}/bin/yq")
-
-# Unit tests source this script to exercise _get_notebook_id / _get_source_of_truth_filepath only —
-# skip the kubectl/yq install check when sourced (bin/ may be empty locally).
-if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
-    if ! [ -e "${kbin}" ]; then
-        printf "%s" "missing bin/kubectl"
-        exit 1
-    fi
-
-    if ! [ -e "${yqbin}" ]; then
-        printf "%s" "missing bin/yq"
-        exit 1
-    fi
+if ! [ -e "${yqbin}" ]; then
+    printf "%s" "missing bin/yq"
+    exit 1
 fi
 
 function main() {
