@@ -19,7 +19,7 @@ concurrency:
 jobs:
   scan:
     name: Semgrep scan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       SEMGREP_VERSION: '1.163.0'
     permissions:
