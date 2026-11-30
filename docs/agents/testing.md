@@ -389,10 +389,11 @@ make jupyter-minimal-ubi9-python-3.12 PRODUCT=odh \
   IMAGE_REGISTRY=localhost/workbench-images IMAGE_TAG=latest PUSH_IMAGES=no
 podman run -it -p 8888:8888 localhost/workbench-images:jupyter-minimal-ubi9-python-3.12-latest
 
-# Code-Server (port 8787)
+# Code-Server (IDE served by nginx on port 8888 at /codeserver/;
+# code-server itself binds 127.0.0.1:8787 and is not reachable directly)
 make codeserver-ubi9-python-3.12 PRODUCT=odh \
   IMAGE_REGISTRY=localhost/workbench-images IMAGE_TAG=latest PUSH_IMAGES=no
-podman run -it -p 8787:8787 localhost/workbench-images:codeserver-ubi9-python-3.12-latest
+podman run -it -p 8888:8888 localhost/workbench-images:codeserver-ubi9-python-3.12-latest
 ```
 
 For published image references, see the [README.md Image Inventory](../../README.md#image-inventory-list).
