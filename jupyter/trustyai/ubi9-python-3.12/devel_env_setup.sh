@@ -56,7 +56,10 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
     cargo --version
 
     export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1
-    uv pip install cmake 'cython>=3.1,<3.3' 'libcst>=1.8.6' 'numpy~=1.26.4' scikit-build-core 'setuptools_scm[toml]>=8'
+    # CMake 4.5.1 (released 2026-12-01) breaks pyarrow's vendored Boost build
+    # (boost-locale source_group "is not a prefix of file"); keep the last
+    # known-good PyPI release instead of the latest.
+    uv pip install 'cmake==4.4.5' 'cython>=3.1,<3.3' 'libcst>=1.8.6' 'numpy~=1.26.4' scikit-build-core 'setuptools_scm[toml]>=8'
 
     if [[ "${ARCH}" == "s390x" ]]; then
         # PyArrow has no s390x wheel. Build Arrow C++ first, then cache the

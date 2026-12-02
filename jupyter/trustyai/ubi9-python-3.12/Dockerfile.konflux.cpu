@@ -240,7 +240,12 @@ prev_release="$(subscription-manager release --show | awk -F': ' '/^Release: / {
 subscription-manager release --set=9.8
 # --allowerasing replaces the 9.6 pipewire/flatpak stack and its matching
 # session manager. install_weak_deps=0 keeps the transaction to these packages.
+# The UBI repos track the latest 9.x content and now ship a newer
+# flatpak-session-helper (el9_9) than the RHEL 9.8 EUS flatpak requires, so
+# dnf's best candidate conflicts with the el9_8 stack. Resolve the whole
+# el9_8 fixed stack from the entitled RHEL repos for this transaction only.
 dnf install -y --refresh --allowerasing \
+    --disablerepo='ubi-*' \
     --setopt=install_weak_deps=0 --setopt=tsflags=nodocs \
     'flatpak >= 1.12.9-4.el9_8.1' \
     'flatpak-session-helper >= 1.12.9-4.el9_8.1' \
