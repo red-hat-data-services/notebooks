@@ -292,6 +292,7 @@ files = [
     "/usr/lib/code-server/lib/vscode/node_modules/@vscode/ripgrep/bin/rg",
     # Python Environment Tools is a static helper and does not perform crypto.
     "/opt/app-root/extensions-temp/ms-python.vscode-python-envs-1.44.0-linux-x64/python-env-tools/bin/pet",
+    "/opt/app-root/extensions-temp/ms-python.vscode-python-envs-1.44.0-linux-arm64/python-env-tools/bin/pet",
 ]
 dirs = [
     # VS Code 1.112+ @anthropic-ai/sandbox-runtime seccomp BPF loaders (no crypto)
