@@ -37,6 +37,20 @@ export class CodeServer {
     }
 
     /**
+     * Run a shell command in the focused integrated terminal.
+     * Uses the xterm helper textarea so keystrokes cannot leak to the workbench.
+     */
+    async runTerminalCommand(command: string): Promise<void> {
+        const textarea = this.page.locator("textarea.xterm-helper-textarea")
+        await textarea.waitFor({state: "visible", timeout: 15000})
+        await textarea.click()
+        // Insert the command atomically. Sending one key event at a time can drop
+        // the final character while xterm is busy processing terminal output.
+        await this.page.keyboard.insertText(command)
+        await textarea.press("Enter")
+    }
+
+    /**
      * Focuses the integrated terminal by navigating through the command palette.
      *
      * This should focus the terminal no matter if it already has focus and/or is
