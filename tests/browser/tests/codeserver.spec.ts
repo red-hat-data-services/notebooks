@@ -95,8 +95,9 @@ test.describe('code-server', { tag: '@codeserver' }, () => {
     })
 
     await test.step("should execute Terminal command successfully", async () => {
-      await page.keyboard.type('echo The answer is $(( 6 * 7 )). > answer.txt', {delay: 100})
-      await page.keyboard.press('Enter', {delay: 100})
+      await codeServer.runTerminalCommand("echo The answer is $(( 6 * 7 )). > answer.txt")
+      // Allow the shell redirect to flush before opening the file in the editor.
+      await page.waitForTimeout(1000)
     })
 
     await test.step("should open the file", async() => {
