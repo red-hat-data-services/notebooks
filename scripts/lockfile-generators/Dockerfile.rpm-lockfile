@@ -23,7 +23,7 @@ RUN if [ -n "$ACTIVATION_KEY" ] && [ -n "$ORG" ]; then \
         subscription-manager register --activationkey="$ACTIVATION_KEY" --org="$ORG" && \
         subscription-manager release --set="${RHEL_VERSION}"; \
         # Enable rhocp, to install /usr/bin/oc
-        dnf config-manager --set-enabled rhocp-4.16-for-rhel-9-x86_64-rpms; \
+        dnf config-manager --set-enabled rhocp-5.0-for-rhel-9-x86_64-rpms; \
         # Enable RHELAI 3.5 for texlive-tcolorbox / ninja-build (Jupyter PDF export, AIPCC-7791)
         dnf config-manager --set-enabled rhelai-3.5-for-rhel-9-x86_64-rpms || true; \
     else \

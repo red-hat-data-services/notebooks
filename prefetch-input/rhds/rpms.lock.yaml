@@ -25,20 +25,13 @@ arches:
     name: thrift
     evr: 0.24.0-1.el9ai
     sourcerpm: thrift-0.24.0-1.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.aarch64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100637
-    checksum: sha256:571152e2d73c5e5afec496dba87098edb8210f77a2aa6a901afe48f9d917d7ef
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.aarch64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 54127577
-    checksum: sha256:1da1965482bcaeb3954b12c8220354d43baaed86192e43b39988f4219c13cbca
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.aarch64.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 28050310
+    checksum: sha256:2c0086d0809d04ad9e14f64424918dbd0759a274527b9fb3a1fc972417e03238
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/a/abattis-cantarell-fonts-0.301-4.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 377278
@@ -207,6 +200,13 @@ arches:
     name: composefs-libs
     evr: 1.0.8-1.el9
     sourcerpm: composefs-1.0.8-1.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/containers-common-5.8-1.el9_6.aarch64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152070
+    checksum: sha256:d8d4a95e274b6180f301b6a956108385ab2d32314628d8bd9719d625edbfaef6
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/copy-jdk-configs-4.0-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 29836
@@ -6035,20 +6035,13 @@ arches:
     name: thrift
     evr: 0.24.0-1.el9ai
     sourcerpm: thrift-0.24.0-1.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.ppc64le.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100652
-    checksum: sha256:be390fce7b185b4256231f98fe813c038b51dabf800d28b77aa5a08d4e9196be
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.ppc64le.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 51108999
-    checksum: sha256:7d2e93cf571ef6997758387bbbdafde869cee48fb63c0f53436004edd87ec6f9
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.ppc64le.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 28125471
+    checksum: sha256:4861f4b370fd92d0d1447606d43839317cb6fe53259d32770336b0e4da9ec57c
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/a/abattis-cantarell-fonts-0.301-4.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 377278
@@ -6217,6 +6210,13 @@ arches:
     name: composefs-libs
     evr: 1.0.8-1.el9
     sourcerpm: composefs-1.0.8-1.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/containers-common-5.8-1.el9_6.ppc64le.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152088
+    checksum: sha256:668593f7be20c0741a67181717e59d2e85b5df050fe984d3f4a164abeb209050
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/copy-jdk-configs-4.0-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 29836
@@ -12059,20 +12059,13 @@ arches:
     name: thrift
     evr: 0.24.0-1.el9ai
     sourcerpm: thrift-0.24.0-1.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.s390x.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100645
-    checksum: sha256:1fe1523a23fee3fc6d25ba9da1dec3869094d81093ff798b318611b1f159d94a
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.s390x.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 52995554
-    checksum: sha256:6856a41215e3a1c59a61b62717605f28234d707751242c749ffc193f21612afa
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.s390x.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 30014503
+    checksum: sha256:c15a08e215cdeaa6b0eb619c26bec6df111babd2769067e36cd2b867d4ad5324
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/a/abattis-cantarell-fonts-0.301-4.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 377278
@@ -12241,6 +12234,13 @@ arches:
     name: composefs-libs
     evr: 1.0.8-1.el9
     sourcerpm: composefs-1.0.8-1.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/containers-common-5.8-1.el9_6.s390x.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152085
+    checksum: sha256:2bc541cd303099f7a568b40d1867a1e150ef17708687a1201042ffc6b906f1da
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/copy-jdk-configs-4.0-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 29836
@@ -18069,20 +18069,13 @@ arches:
     name: thrift
     evr: 0.24.0-1.el9ai
     sourcerpm: thrift-0.24.0-1.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.x86_64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100670
-    checksum: sha256:9595ebcd282ee6a423d78fef0ca24f3eca5343ccb5b073ba93b4b34c6440c7a8
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.x86_64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 54955585
-    checksum: sha256:c8c98a3ad21986559dd87b87a87646249b8b8fecd245a5bc3d273fcf3b157e1e
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.x86_64.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 31301828
+    checksum: sha256:7ca680df2dd0a03b35cce629734ebeb47c57ee309c29bd91268e870a93b229ef
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/a/abattis-cantarell-fonts-0.301-4.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 377278
@@ -18251,6 +18244,13 @@ arches:
     name: composefs-libs
     evr: 1.0.8-1.el9
     sourcerpm: composefs-1.0.8-1.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/containers-common-5.8-1.el9_6.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152108
+    checksum: sha256:e9eb65fa1ce8ba16c2d7f0c2e4b71f45215b5135b99bfc6d000a69cc74bc7d77
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/copy-jdk-configs-4.0-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 29836

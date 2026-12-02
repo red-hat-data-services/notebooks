@@ -18,20 +18,13 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.aarch64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100637
-    checksum: sha256:571152e2d73c5e5afec496dba87098edb8210f77a2aa6a901afe48f9d917d7ef
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.aarch64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 54127577
-    checksum: sha256:1da1965482bcaeb3954b12c8220354d43baaed86192e43b39988f4219c13cbca
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.aarch64.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 28050310
+    checksum: sha256:2c0086d0809d04ad9e14f64424918dbd0759a274527b9fb3a1fc972417e03238
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/a/annobin-12.92-1.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1106184
@@ -389,6 +382,13 @@ arches:
     name: compat-openssl11
     evr: 1:1.1.1k-5.el9_6.4
     sourcerpm: compat-openssl11-1.1.1k-5.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/containers-common-5.8-1.el9_6.aarch64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152070
+    checksum: sha256:d8d4a95e274b6180f301b6a956108385ab2d32314628d8bd9719d625edbfaef6
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 10795955
@@ -4892,10 +4892,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/repodata/d08b5360ab2a8ed209a81f87754dbe461c7398878f2daca9f2324e74032eee44-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/repodata/062d9fadc410cc658d1f5fd1bc1904dbd6e6b1ce46d6d4ee92ea79e0c355534b-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 50845
-    checksum: sha256:d08b5360ab2a8ed209a81f87754dbe461c7398878f2daca9f2324e74032eee44
+    checksum: sha256:062d9fadc410cc658d1f5fd1bc1904dbd6e6b1ce46d6d4ee92ea79e0c355534b
 - arch: ppc64le
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.ppc64le.rpm
@@ -4912,20 +4912,13 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.ppc64le.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100652
-    checksum: sha256:be390fce7b185b4256231f98fe813c038b51dabf800d28b77aa5a08d4e9196be
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.ppc64le.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 51108999
-    checksum: sha256:7d2e93cf571ef6997758387bbbdafde869cee48fb63c0f53436004edd87ec6f9
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.ppc64le.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 28125471
+    checksum: sha256:4861f4b370fd92d0d1447606d43839317cb6fe53259d32770336b0e4da9ec57c
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/a/annobin-12.92-1.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1110088
@@ -5283,6 +5276,13 @@ arches:
     name: compat-openssl11
     evr: 1:1.1.1k-5.el9_6.4
     sourcerpm: compat-openssl11-1.1.1k-5.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/containers-common-5.8-1.el9_6.ppc64le.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152088
+    checksum: sha256:668593f7be20c0741a67181717e59d2e85b5df050fe984d3f4a164abeb209050
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 9618370
@@ -9821,10 +9821,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/repodata/1e0ae0f71bf34b285286bac8e41e7bf67758b9794ea1725fc773edb5e7078da3-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/repodata/53ac0ce0c9a664cea110de5b87c4eb719eaedb621f204de57393a7a2ecb04cd3-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 49352
-    checksum: sha256:1e0ae0f71bf34b285286bac8e41e7bf67758b9794ea1725fc773edb5e7078da3
+    checksum: sha256:53ac0ce0c9a664cea110de5b87c4eb719eaedb621f204de57393a7a2ecb04cd3
 - arch: s390x
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.s390x.rpm
@@ -9841,20 +9841,13 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.s390x.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100645
-    checksum: sha256:1fe1523a23fee3fc6d25ba9da1dec3869094d81093ff798b318611b1f159d94a
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.s390x.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 52995554
-    checksum: sha256:6856a41215e3a1c59a61b62717605f28234d707751242c749ffc193f21612afa
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.s390x.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 30014503
+    checksum: sha256:c15a08e215cdeaa6b0eb619c26bec6df111babd2769067e36cd2b867d4ad5324
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/a/annobin-12.92-1.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1108217
@@ -10212,6 +10205,13 @@ arches:
     name: compat-openssl11
     evr: 1:1.1.1k-5.el9_6.4
     sourcerpm: compat-openssl11-1.1.1k-5.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/containers-common-5.8-1.el9_6.s390x.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152085
+    checksum: sha256:2bc541cd303099f7a568b40d1867a1e150ef17708687a1201042ffc6b906f1da
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 8598616
@@ -14722,10 +14722,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/repodata/1d0c394411a67babce9659725b568829015925b87fcea624cd295ca88f3047e4-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/repodata/8dfc23cfb03b538933315eaa65aa27ae221c0df49445471e9cf8709ebaddcbb3-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 51073
-    checksum: sha256:1d0c394411a67babce9659725b568829015925b87fcea624cd295ca88f3047e4
+    checksum: sha256:8dfc23cfb03b538933315eaa65aa27ae221c0df49445471e9cf8709ebaddcbb3
 - arch: x86_64
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.x86_64.rpm
@@ -14742,20 +14742,13 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.16/os/Packages/c/containers-common-1-78.rhaos4.16.el9.x86_64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 100670
-    checksum: sha256:9595ebcd282ee6a423d78fef0ca24f3eca5343ccb5b073ba93b4b34c6440c7a8
-    name: containers-common
-    evr: 3:1-78.rhaos4.16.el9
-    sourcerpm: containers-common-1-78.rhaos4.16.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.16/os/Packages/o/openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.x86_64.rpm
-    repoid: rhocp-4.16-for-rhel-9-x86_64-rpms
-    size: 54955585
-    checksum: sha256:c8c98a3ad21986559dd87b87a87646249b8b8fecd245a5bc3d273fcf3b157e1e
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.x86_64.rpm
+    repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
+    size: 31301828
+    checksum: sha256:7ca680df2dd0a03b35cce629734ebeb47c57ee309c29bd91268e870a93b229ef
     name: openshift-clients
-    evr: 4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9
-    sourcerpm: openshift-clients-4.16.0-202610221642.p2.gcb89b60.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202611180114.p2.g5f5d126.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/a/annobin-12.92-1.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1106759
@@ -15113,6 +15106,13 @@ arches:
     name: compat-openssl11
     evr: 1:1.1.1k-5.el9_6.4
     sourcerpm: compat-openssl11-1.1.1k-5.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/containers-common-5.8-1.el9_6.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 152108
+    checksum: sha256:e9eb65fa1ce8ba16c2d7f0c2e4b71f45215b5135b99bfc6d000a69cc74bc7d77
+    name: containers-common
+    evr: 2:5.8-1.el9_6
+    sourcerpm: containers-common-5.8-1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 11229073
@@ -19658,7 +19658,7 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/repodata/5f9597f1b0f2d60b4b93d694229a03c6dd2f89b2d55450cda4290e5782e9a07d-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/repodata/74be3346f8a7edeeb03a15b0c83f874e83204b472a5987ffb1b2a6270c5f447f-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 50565
-    checksum: sha256:5f9597f1b0f2d60b4b93d694229a03c6dd2f89b2d55450cda4290e5782e9a07d
+    checksum: sha256:74be3346f8a7edeeb03a15b0c83f874e83204b472a5987ffb1b2a6270c5f447f

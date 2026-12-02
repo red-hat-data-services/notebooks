@@ -28,9 +28,9 @@ gpgcheck = 1
 gpgkey = file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Provide /usr/bin/oc
-[rhocp-4.16-for-rhel-9-$basearch-rpms__pulp]
-name = rhocp-4.16-for-rhel-9-$basearch-rpms__pulp
-baseurl = https://rhsm-pulp.corp.redhat.com/content/dist/layered/rhel9/$basearch/rhocp/4.16/os
+[rhocp-5.0-for-rhel-9-$basearch-rpms__pulp]
+name = rhocp-5.0-for-rhel-9-$basearch-rpms__pulp
+baseurl = https://rhsm-pulp.corp.redhat.com/content/dist/layered/rhel9/$basearch/rhocp/5.0/os
 enabled = 1
 gpgcheck = 1
 gpgkey = file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
