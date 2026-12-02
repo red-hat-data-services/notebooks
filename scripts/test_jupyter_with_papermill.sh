@@ -323,6 +323,21 @@ function _create_test_versions_source_of_truth()
 }
 
 # Description:
+#   Detects the known jupyter_client shutdown failure in OpenShift pods. The client
+#   sends SIGINT with os.kill while cleaning up, and that call can raise EPERM even
+#   when the notebook itself ran successfully.
+#
+# Arguments:
+#   $1 : File containing papermill's combined stdout and stderr
+function _papermill_exit_has_kernel_signal_eperm()
+{
+    local log_file="${1:-}"
+    [[ -n "${log_file}" && -f "${log_file}" ]] || return 1
+    grep -q 'PermissionError: \[Errno 13\] Permission denied' "${log_file}" \
+        && grep -q 'os\.kill(self\.pid, sig)' "${log_file}"
+}
+
+# Description:
 #   jupyter_client shuts the kernel down with SIGINT. In these OpenShift pods that
 #   os.kill can raise EPERM after the notebook assertions have already passed.
 #   Returns success only for that shutdown failure.
@@ -332,11 +347,26 @@ function _create_test_versions_source_of_truth()
 function _papermill_exit_is_kernel_signal_eperm()
 {
     local log_file="${1:-}"
-    [[ -n "${log_file}" && -f "${log_file}" ]] || return 1
-    grep -q 'PermissionError: \[Errno 13\] Permission denied' "${log_file}" \
-        && grep -q 'os\.kill(self\.pid, sig)' "${log_file}" \
+    _papermill_exit_has_kernel_signal_eperm "${log_file}" \
         && grep -q 'Ran .* tests in .*OK' "${log_file}" \
         && ! grep -q -e 'PapermillExecutionError' -e 'CellExecutionError' -e 'FAILED (' "${log_file}"
+}
+
+# Description:
+#   Prints the papermill lines surrounding the first test failure markers. This keeps
+#   assertion errors visible when the final traceback is the unrelated kernel-shutdown
+#   PermissionError.
+#
+# Arguments:
+#   $1 : File containing papermill's combined stdout and stderr
+function _print_papermill_failure_context()
+{
+    local log_file="${1:-}"
+    [[ -n "${log_file}" && -f "${log_file}" ]] || return 1
+
+    if ! grep -n -B 20 -A 30 -E 'AssertionError|FAILED \(|PapermillExecutionError|CellExecutionError' "${log_file}"; then
+        cat "${log_file}"
+    fi
 }
 
 # Description:
@@ -365,8 +395,14 @@ function _run_test_notebooks_only()
     papermill_status=${PIPESTATUS[0]}
     set -e
     if [[ "${papermill_status}" -ne 0 ]] && ! _papermill_exit_is_kernel_signal_eperm "${papermill_log}"; then
+        printf '%s\n' "ERROR: The ${notebook_id} ${os_flavor} notebook tests failed."
+        if _papermill_exit_has_kernel_signal_eperm "${papermill_log}"; then
+            printf '%s\n' "Papermill also hit the known kernel-shutdown PermissionError; that cleanup error is not the root cause."
+        fi
+        printf '%s\n' "Relevant failure output:"
+        _print_papermill_failure_context "${papermill_log}"
         rm -f "${papermill_log}"
-        echo "ERROR: The ${notebook_id} ${os_flavor} notebook encountered a failure. To investigate the issue, you can review the logs located in the ocp-ci cluster on 'artifacts/notebooks-e2e-tests/jupyter-${notebook_id}-${os_flavor}-${python_flavor}-test-e2e' directory or run 'cat ${output_file_prefix}_error.txt' within your container. The make process has been aborted."
+        echo "To investigate the issue, you can review the logs located in the ocp-ci cluster on 'artifacts/notebooks-e2e-tests/jupyter-${notebook_id}-${os_flavor}-${python_flavor}-test-e2e' directory or run 'cat ${output_file_prefix}_error.txt' within your container. The make process has been aborted."
         exit 1
     fi
     if [[ "${papermill_status}" -ne 0 ]]; then

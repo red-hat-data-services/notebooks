@@ -7,6 +7,7 @@ import os
 import pathlib
 import pprint
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -1043,3 +1044,144 @@ def load_manifests_file_for(
         sw=sw,
         dep=dep,
     )
+
+
+def _extract_papermill_function(name: str) -> str:
+    script_path = PROJECT_ROOT / "scripts" / "test_jupyter_with_papermill.sh"
+    pattern = r"^function " + re.escape(name) + r"\(\)\n\{.*?\n\}"
+    match = re.search(
+        pattern,
+        script_path.read_text(),
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    assert match is not None, f"function {name} not found in {script_path}"
+    return match.group(0)
+
+
+def _run_papermill_bash(functions: str, command: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["bash", "-c", f"{functions}\n{command}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_kernel_signal_eperm_is_benign_only_when_tests_pass(tmp_path: pathlib.Path) -> None:
+    log_path = tmp_path / "papermill.log"
+    log_path.write_text(
+        "msg_type: stream\n"
+        "content: {'name': 'stderr', 'text': 'Ran 2 tests in 1.0s\\n\\nOK\\n'}\n"
+        "  os.kill(self.pid, sig)\n"
+        "PermissionError: [Errno 13] Permission denied\n"
+    )
+
+    functions = "\n".join(
+        [
+            _extract_papermill_function("_papermill_exit_has_kernel_signal_eperm"),
+            _extract_papermill_function("_papermill_exit_is_kernel_signal_eperm"),
+        ]
+    )
+    result = _run_papermill_bash(
+        functions,
+        f"_papermill_exit_is_kernel_signal_eperm {shlex.quote(str(log_path))}",
+    )
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_kernel_signal_eperm_is_not_benign_when_tests_fail(tmp_path: pathlib.Path) -> None:
+    log_path = tmp_path / "papermill.log"
+    log_path.write_text(
+        "AssertionError: '0.67' != '0.64'\n"
+        "Ran 2 tests in 42.918s\n"
+        "FAILED (failures=1)\n"
+        "  os.kill(self.pid, sig)\n"
+        "PermissionError: [Errno 13] Permission denied\n"
+    )
+
+    functions = "\n".join(
+        [
+            _extract_papermill_function("_papermill_exit_has_kernel_signal_eperm"),
+            _extract_papermill_function("_papermill_exit_is_kernel_signal_eperm"),
+        ]
+    )
+    result = _run_papermill_bash(
+        functions,
+        f"_papermill_exit_is_kernel_signal_eperm {shlex.quote(str(log_path))}",
+    )
+
+    assert result.returncode == 1, result.stderr
+
+
+def test_failure_context_shows_assertion_before_shutdown_eperm(tmp_path: pathlib.Path) -> None:
+    log_path = tmp_path / "papermill.log"
+    lines = [f"filler line {number}" for number in range(1, 31)]
+    lines.extend(
+        [
+            "AssertionError: '0.67' != '0.64'",
+            "Ran 2 tests in 42.918s",
+            "FAILED (failures=1)",
+            "  os.kill(self.pid, sig)",
+            "PermissionError: [Errno 13] Permission denied",
+        ]
+    )
+    log_path.write_text("\n".join(lines) + "\n")
+
+    result = _run_papermill_bash(
+        _extract_papermill_function("_print_papermill_failure_context"),
+        f"_print_papermill_failure_context {shlex.quote(str(log_path))}",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert "AssertionError: '0.67' != '0.64'" in result.stdout
+    assert "FAILED (failures=1)" in result.stdout
+    assert "PermissionError: [Errno 13] Permission denied" in result.stdout
+
+
+def test_papermill_eperm_does_not_hide_notebook_test_failure(tmp_path: pathlib.Path) -> None:
+    fake_kubectl = tmp_path / "kubectl"
+    fake_kubectl.write_text(
+        "#!/usr/bin/env bash\n"
+        'if [[ "$1" == "cp" ]]; then\n'
+        "    exit 0\n"
+        "fi\n"
+        'if [[ "$1" == "exec" ]]; then\n'
+        "    printf '%s\\n' \"AssertionError: '0.67' != '0.64'\"\n"
+        "    printf '%s\\n' 'Ran 2 tests in 42.918s'\n"
+        "    printf '%s\\n' 'FAILED (failures=1)'\n"
+        "    printf '%s\\n' '  os.kill(self.pid, sig)'\n"
+        "    printf '%s\\n' 'PermissionError: [Errno 13] Permission denied'\n"
+        "    exit 1\n"
+        "fi\n"
+        "exit 2\n"
+    )
+    fake_kubectl.chmod(0o755)
+
+    functions = "\n".join(
+        [
+            _extract_papermill_function("_get_jupyter_notebook_directory"),
+            _extract_papermill_function("_papermill_exit_has_kernel_signal_eperm"),
+            _extract_papermill_function("_papermill_exit_is_kernel_signal_eperm"),
+            _extract_papermill_function("_print_papermill_failure_context"),
+            _extract_papermill_function("_run_test_notebooks_only"),
+        ]
+    )
+    script = (
+        f"\nset -euo pipefail\nroot_repo_directory={shlex.quote(str(tmp_path))}"
+        f"\nos_flavor=ubi9\npython_flavor=python-3.12"
+        f"\nnotebook_workload_name=pod\nkbin={shlex.quote(str(fake_kubectl))}"
+        f"\n{functions}\n_run_test_notebooks_only datascience\n"
+    )
+    result = subprocess.run(
+        ["bash", "-c", script],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 1, result.stderr
+    assert "ERROR: The datascience ubi9 notebook tests failed." in result.stdout
+    assert "cleanup error is not the root cause" in result.stdout
+    assert "AssertionError: '0.67' != '0.64'" in result.stdout
+    assert "FAILED (failures=1)" in result.stdout
