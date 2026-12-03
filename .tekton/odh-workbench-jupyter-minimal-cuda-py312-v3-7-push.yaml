@@ -10,9 +10,10 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     build.appstudio.openshift.io/build-nudge-files: "build/operator-nudging.yaml, images/universal/training/th-torch-cuda-py312/Dockerfile.konflux"
     pipelinesascode.tekton.dev/on-cel-expression: |
-      event == "push"
+      konflux_cluster == "stone-prod-p02"
+      && event == "push"
       && target_branch == "rhoai-3.7"
-      && !("manifests/rhoai/base/params-latest.env".pathChanged())
+      && ! ("manifests/rhoai/base/params-latest.env".pathChanged())
       && ( ".tekton/odh-workbench-jupyter-minimal-cuda-py312-v3-7-push.yaml".pathChanged() || "jupyter/utils/**".pathChanged() || "jupyter/minimal/ubi9-python-3.12/**".pathChanged() || "cuda/**".pathChanged() )
   labels:
     appstudio.openshift.io/application: rhoai-v3-7
@@ -118,6 +119,16 @@ spec:
       limits:
         cpu: '3'
         memory: 8Gi
+  - pipelineTaskName: rpms-signature-scan
+    stepSpecs:
+    - name: rpms-signature-scan
+      computeResources:
+        requests:
+          cpu: "500m"
+          memory: "1Gi"
+        limits:
+          cpu: "500m"
+          memory: "1Gi"
   taskRunTemplate:
     serviceAccountName: build-pipeline-odh-workbench-jupyter-minimal-cuda-py312-v3-7
   workspaces:
