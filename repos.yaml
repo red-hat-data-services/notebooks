@@ -57,6 +57,7 @@ defaults:
           query: >-
             "URL[URL Field]" in ("https://github.com/red-hat-data-services/notebooks",
             "https://github.com/red-hat-data-services/notebooks/")
+            AND affectedVersion = "rhoai-2.25"
             AND statusCategory != Done ORDER BY updated DESC
     # Jira users who may start agents from an RHAI issue, by Jira account
     # ID (the last part of the user's Jira profile URL), each with the
