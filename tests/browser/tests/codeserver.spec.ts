@@ -44,11 +44,13 @@ const test = base.extend<TestFixtures>({
         break;
       case 'image': {
         const container = await new GenericContainer(codeServerSource.image)
-            .withExposedPorts(8787)
-            .withWaitStrategy(new HttpWaitStrategy('/?folder=/opt/app-root/src', 8787, {abortOnContainerExit: true}))
+            // code-server binds 127.0.0.1:8787 (RHAIENG-5642); the IDE is
+            // reachable through the in-image nginx on 8888 at /codeserver/.
+            .withExposedPorts(8888)
+            .withWaitStrategy(new HttpWaitStrategy('/codeserver/healthz/', 8888, {abortOnContainerExit: true}))
             .start();
         try {
-          await use(new CodeServer(page, `http://${container.getHost()}:${container.getMappedPort(8787)}`))
+          await use(new CodeServer(page, `http://${container.getHost()}:${container.getMappedPort(8888)}/codeserver/`))
         } finally {
           await container.stop()
         }
