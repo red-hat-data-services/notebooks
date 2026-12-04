@@ -32,7 +32,7 @@ ODH_BASE_GROUP_NAME = "odh BASE_IMAGES"
 ODH_BASE_GROUP_SLUG = "odh-base-images"
 UPSTREAM_MAIN_MAJOR_MINOR_RULE_DESCRIPTION = "Allow major/minor base image upgrades on upstream main"
 KONFLUX_BASE_MANAGER_DESCRIPTION = "Update BASE_IMAGE in konflux build-args conf files"
-KONFLUX_BASE_MANAGER_FILE_PATTERN = "/(jupyter|codeserver|runtimes)/.+/build-args/konflux\\..+\\.conf$/"
+KONFLUX_BASE_MANAGER_FILE_PATTERN = "/(jupyter|codeserver(?:-minimal)?|runtimes)/.+/build-args/konflux\\..+\\.conf$/"
 # Must stay in sync with .github/renovate.json5 (Konflux customManager versioningTemplate).
 KONFLUX_AIPCC_VERSIONING_TEMPLATE = (
     "regex:^(?:(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?"
@@ -48,7 +48,7 @@ KONFLUX_AIPCC_VERSIONING_SAMPLE_TAGS = (
     "3.6.0-ea.2-1789501857",
 )
 ODH_BASE_MANAGER_DESCRIPTION = "Update BASE_IMAGE in ODH (non-konflux) build-args conf files"
-ODH_BASE_MANAGER_FILE_PATTERN = "/(jupyter|codeserver|runtimes)/.+/build-args/(cpu|cuda|rocm)\\.conf$/"
+ODH_BASE_MANAGER_FILE_PATTERN = "/(jupyter|codeserver(?:-minimal)?|runtimes)/.+/build-args/(cpu|cuda|rocm)\\.conf$/"
 ODH_BASE_PACKAGE_PATTERN = "/^quay\\.io\\/opendatahub\\//"
 # Same capture names as .github/renovate.json5 customManagers[].matchStrings (Renovate/RE2).
 KONFLUX_BASE_IMAGE_MATCH_STRING_RENOVATE = (
