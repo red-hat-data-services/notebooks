@@ -289,7 +289,7 @@ Use this exact workflow:
 6. Run the applicable fondue linter before pushing or opening the merge request.
 7. If the policy requires a Slack notification, use the Slack MCP/API connection configured for this workspace for read only. Draft the Slack message and identify the channel, but do not send it automatically.
 
-For example, for RHOAI 3.5, the fondue target branch is `3.5-GA`.
+There is currently no dedicated fondue branch for RHOAI 2.25; confirm the target with AIPCC before opening a frozen-index MR.
 
 ## Git hosting
 
