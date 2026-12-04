@@ -82,7 +82,7 @@ spec:
       value: pipelines/multi-arch-container-build.yaml
   timeouts:
     pipeline: 8h
-    tasks: 4h
+    tasks: 8h
   taskRunSpecs:
     - pipelineTaskName: prefetch-dependencies
       computeResources:
@@ -108,6 +108,16 @@ spec:
         limits:
           cpu: '16'
           memory: 32Gi
+    - pipelineTaskName: rpms-signature-scan
+      stepSpecs:
+      - name: rpms-signature-scan
+        computeResources:
+          requests:
+            cpu: 2600m
+            memory: 512Mi
+          limits:
+            cpu: 2600m
+            memory: 512Mi
   taskRunTemplate:
     serviceAccountName: build-pipeline-pull-request-pipelines
   workspaces:

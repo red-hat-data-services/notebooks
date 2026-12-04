@@ -120,8 +120,8 @@
       "customType": "regex",
       "description": "Update BASE_IMAGE in konflux build-args conf files",
       "managerFilePatterns": [
-        // Workbenches and runtimes only — excludes base-images/
-        "/(jupyter|codeserver|runtimes)/.+/build-args/konflux\\..+\\.conf$/",
+        // Workbenches, codeserver-minimal, and runtimes — excludes base-images/
+        "/(jupyter|codeserver(?:-minimal)?|runtimes)/.+/build-args/konflux\\..+\\.conf$/",
       ],
       // Requires repo:tag (not digest-only repo@sha256); registry hosts with
       // embedded ports (host:5000/…) are out of scope for quay.io / registry.redhat.io.
@@ -148,7 +148,7 @@
       "customType": "regex",
       "description": "Update BASE_IMAGE in ODH (non-konflux) build-args conf files",
       "managerFilePatterns": [
-        "/(jupyter|codeserver|runtimes)/.+/build-args/(cpu|cuda|rocm)\\.conf$/",
+        "/(jupyter|codeserver(?:-minimal)?|runtimes)/.+/build-args/(cpu|cuda|rocm)\\.conf$/",
       ],
       "matchStrings": [
         "BASE_IMAGE=(?<depName>[^:@\\s]+(?:/[^:@\\s]+)+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
