@@ -6,6 +6,12 @@ set -e
 
 source ${NGINX_CONTAINER_SCRIPTS_PATH}/common.sh
 
+# CWE-306 (RHAIENG-5643): point the rserver upstream at the loopback address
+# chosen by run-rstudio.sh. A literal "localhost" would make nginx round-robin
+# over every address localhost resolves to, while rserver listens on exactly
+# one loopback family.
+sed -i "s|server localhost:8787|server ${RSTUDIO_NGINX_UPSTREAM:-localhost:8787}|" /opt/app-root/etc/nginx.d/http.conf
+
 # disabled, only used to source nginx files in user directory
 #process_extending_files ${NGINX_APP_ROOT}/src/nginx-start ${NGINX_CONTAINER_SCRIPTS_PATH}/nginx-start
 
