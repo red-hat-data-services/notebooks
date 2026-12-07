@@ -64,8 +64,8 @@ accelerate>=1.15.0
 fsspec>=2026.6.0
 # RHAI-3859 / RHAI-3884 / RHAI-15281 et al.: CVE-2026-102925, CVE-2026-102930, and related virtualenv activation fixes
 virtualenv>=21.14.9
-# RHAIENG-6793: GHSA-537c-gmf6-5ccf cryptography
-cryptography>=48.0.1
+# RHAIENG-6793 / RHAI-48694 et al.: GHSA-537c-gmf6-5ccf and CVE-2026-69247 PKCS#7 EnvelopedData Bleichenbacher oracle, fixed in 50.0.0
+cryptography>=50.0.0
 # RHAIENG-6814: GHSA-7gcm-g887-7qv7 / PYSEC-2026-1805 protobuf (images pin ==6.33.5 for AIPCC-13675 s390x)
 protobuf>=7.35.1
 # RHAIENG-6815: GHSA-mw35-8rx3-xf9r / PYSEC-2026-2273 ray
