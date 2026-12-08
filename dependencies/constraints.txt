@@ -46,7 +46,8 @@ graphql-core>=3.2.12
 jupyter-server>=2.21.0
 
 # RHAI-14923 et al.: CVE-2026-114605 dnspython compression pointer traversal DoS fix
-dnspython>=2.9.0
+# RHAI-148671 et al.: CVE-2026-128089 dnspython WKS-record service-number DoS fix (fixed in 2.9.2)
+dnspython>=2.9.2
 
 # RHAI-14967 et al.: CVE-2026-114613 msgpack map deserialization memory leak fix
 msgpack>=1.2.3
