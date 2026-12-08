@@ -1,11 +1,15 @@
 // Renovate / MintMaker configuration (RHAIENG-5297). Shared renovate.json5 on
 // opendatahub-io/notebooks and red-hat-data-services/notebooks support branches.
 // Do not add .github/renovate.json — it shadows this file.
+// Validated in CI by scripts/ci/validate_renovate_config.py (pytest) and
+// .github/workflows/validate-renovate-config.yaml (remote dry-run).
 //
 // MintMaker ON (remote @ base branch):
 //   - opendatahub-io/notebooks @ main
-//   - red-hat-data-services/notebooks @ rhoai-2.25, rhoai-3.3, rhoai-3.4
+//   - red-hat-data-services/notebooks @ rhoai-2.25, rhoai-3.3, rhoai-3.4, rhoai-3.5, rhoai-3.6
 // MintMaker OFF:
+//   - opendatahub-io/notebooks @ stable, candidate, legacy poc branches (release-data may
+//     still list them until an ops MR removes them — packageRules gate PR creation)
 //   - red-hat-data-services/notebooks @ main (autosync from ODH main), EA, EOL branches
 //
 // This file is ignored if `.github/renovate.json` is also present —
@@ -19,6 +23,7 @@
   "extends": [
     "config:recommended",
     ":gitSignOff",
+    "github>red-hat-data-services/konflux-central//renovate/default-renovate.json5",
   ],
   "onboarding": false,
   "requireConfig": "optional",
@@ -27,6 +32,7 @@
   "autodiscover": false,
   "pruneStaleBranches": false,
   "branchConcurrentLimit": 0,
+  "prHourlyLimit": 24,
   "customEnvVariables": {
     "GOTOOLCHAIN": "auto",
   },
@@ -106,7 +112,7 @@
     ],
   },
 
-  // Track BASE_IMAGE references in konflux build-args conf files.
+  // Track BASE_IMAGE references in build-args conf files.
   // These files use shell-variable syntax (BASE_IMAGE=registry/repo:tag)
   // which the built-in dockerfile manager cannot parse.
   "customManagers": [
@@ -117,20 +123,39 @@
         // Workbenches and runtimes only — excludes base-images/
         "/(jupyter|codeserver|runtimes)/.+/build-args/konflux\\..+\\.conf$/",
       ],
+      // Requires repo:tag (not digest-only repo@sha256); registry hosts with
+      // embedded ports (host:5000/…) are out of scope for quay.io / registry.redhat.io.
       "matchStrings": [
-        "BASE_IMAGE=(?<depName>[^:]+):(?<currentValue>\\S+)",
+        "BASE_IMAGE=(?<depName>[^:@\\s]+(?:/[^:@\\s]+)+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
       ],
       // Renovate's auto-replace locates the full match (replaceString) first, then
       // substitutes with this template.  Without it the default template may not
       // reconstruct the BASE_IMAGE=… line correctly.
-      "autoReplaceStringTemplate": "BASE_IMAGE={{{depName}}}:{{{newValue}}}",
+      "autoReplaceStringTemplate": "BASE_IMAGE={{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
       "datasourceTemplate": "docker",
-      // Stable tags become [major, minor, patch, timestamp].
-      // EA tags keep [major, minor, patch] and encode ea_version + timestamp in
-      // prerelease so Renovate compares EA sequence before timestamp, while
-      // still treating EA tags as unstable for ignoreUnstable gating.
-      // This RE2-safe form avoids duplicate named capture groups.
-      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:-ea\\.(?<prerelease>\\d+-\\d+)|-(?<build>\\d+))$",
+      // Channel (à-la-carte) images use numeric publish IDs (e.g. 1791476595) as the
+      // sole tag; capture as <build> so bumps stay patch-like on release branches.
+      // Legacy RHAI semver tags remain supported on older pins until fully migrated:
+      //   stable: 3.6.0-1784563933  -> [major, minor, patch, build]
+      //   EA:     3.6.0-ea.2-…      -> prerelease (no trailing build); ignoreUnstable on main
+      // RE2 allows only one <build> name — optional legacy prefix, then optional build.
+      "versioningTemplate": "regex:^(?:(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:-ea\\.(?<prerelease>\\d+-\\d+)|-))?(?<build>\\d+)?$",
+    },
+    {
+      // ODH PRODUCT=odh pins (cpu.conf / cuda.conf / rocm.conf) use fixed tags + @sha256.
+      // Separate from the konflux manager: docker versioning, not AIPCC EA regex.
+      // Enabled only on opendatahub-io/notebooks @ main via packageRules below.
+      "customType": "regex",
+      "description": "Update BASE_IMAGE in ODH (non-konflux) build-args conf files",
+      "managerFilePatterns": [
+        "/(jupyter|codeserver|runtimes)/.+/build-args/(cpu|cuda|rocm)\\.conf$/",
+      ],
+      "matchStrings": [
+        "BASE_IMAGE=(?<depName>[^:@\\s]+(?:/[^:@\\s]+)+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
+      ],
+      "autoReplaceStringTemplate": "BASE_IMAGE={{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
     },
   ],
 
@@ -141,14 +166,25 @@
       "commitMessagePrefix": "[{{{baseBranch}}}]",
     },
     {
+      description: "ODH upstream: disable MintMaker on all branches by default",
+      matchRepositories: ["opendatahub-io/notebooks"],
+      enabled: false,
+    },
+    {
+      description: "ODH upstream: enable MintMaker on main only",
+      matchRepositories: ["opendatahub-io/notebooks"],
+      matchBaseBranches: ["main"],
+      enabled: true,
+    },
+    {
       description: "RHDS fork: disable MintMaker by default (autosync main, EA, EOL, rhoai-2.24 — release-data may still list 2.24 until ops MR)",
       matchRepositories: ["red-hat-data-services/notebooks"],
       enabled: false,
     },
     {
-      description: "RHDS supported release branches only (rhoai-2.25, rhoai-3.3, rhoai-3.4)",
+      description: "RHDS supported release branches only (rhoai-2.25, rhoai-3.3, rhoai-3.4, rhoai-3.5, rhoai-3.6)",
       matchRepositories: ["red-hat-data-services/notebooks"],
-      matchBaseBranches: ["rhoai-2.25", "rhoai-3.3", "rhoai-3.4"],
+      matchBaseBranches: ["rhoai-2.25", "rhoai-3.3", "rhoai-3.4", "rhoai-3.5", "rhoai-3.6"],
       enabled: true,
     },
     {
@@ -172,7 +208,13 @@
       "versioning": "semver",
     },
     {
-      // One PR for all quay.io/aipcc base images (cpu, cuda-*, rocm-*, …).
+      "description": "Separate minor and patch base image upgrades",
+      "matchManagers": ["custom.regex"],
+      "separateMinorPatch": true,
+    },
+    {
+      // One PR for all quay.io/aipcc base images (channel repos such as
+      // cpu-torch2.13-el9.8, cuda13.0-torch2.13-el9.8, rocm7.14-torch2.12-el9.8, …).
       "description": "Group konflux build-args across AIPCC base images",
       "matchManagers": ["custom.regex"],
       "matchDatasources": ["docker"],
@@ -181,13 +223,52 @@
       "groupSlug": "konflux-base-images",
       "separateMajorMinor": false,
       "separateMinorPatch": false,
+      "pinDigests": true,
       "recreateWhen": "always",
       "semanticCommits": "enabled",
     },
     {
+      // Shared renovate.json5 is also used on RHDS release branches; keep ODH
+      // quay pins off everywhere until explicitly re-enabled for upstream main.
+      "description": "Disable ODH quay.io/opendatahub BASE_IMAGE updates by default",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^quay\\.io\\/opendatahub\\//"],
+      "enabled": false,
+    },
+    {
+      // One PR for all quay.io/opendatahub ODH base images (cpu/cuda/rocm conf pins).
+      // Do not set matchUpdateTypes here — it leaves deps disabled at lookup (#4758 follow-up).
+      // Tag bumps are blocked by the digest-only rule below; only @sha256 refreshes run.
+      "description": "ODH BASE_IMAGE digest updates on opendatahub-io/notebooks main only",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^quay\\.io\\/opendatahub\\//"],
+      "matchRepositories": ["opendatahub-io/notebooks"],
+      "matchBaseBranches": ["main"],
+      "enabled": true,
+      "groupName": "odh BASE_IMAGES",
+      "groupSlug": "odh-base-images",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
+      "pinDigests": true,
+      "recreateWhen": "always",
+      "semanticCommits": "enabled",
+    },
+    {
+      "description": "ODH quay.io/opendatahub: digest-only (no image tag bumps)",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^quay\\.io\\/opendatahub\\//"],
+      "matchRepositories": ["opendatahub-io/notebooks"],
+      "matchBaseBranches": ["main"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false,
+    },
+    {
       // Block major/minor upgrades by default on all branches.
-      // Patch-like updates within the same base version stay allowed, including
-      // timestamp bumps, EA sequence bumps, and EA -> stable promotions.
+      // Patch-like updates stay allowed, including channel publish-ID bumps,
+      // legacy timestamp suffix bumps (3.x.y-<id>), EA sequence bumps, and EA -> stable.
       "description": "Block major/minor base image version upgrades (default)",
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["major", "minor"],
@@ -210,17 +291,19 @@
     //   - Local dry-runs (--platform=local) cannot evaluate matchBaseBranches;
     //     this is a known limitation of local mode.
     {
-      // Re-enables the major/minor updates that packageRules[4] blocks by default.
+      // Re-enables major/minor for Konflux AIPCC pins on upstream main only (not ODH quay tags).
       "description": "Allow major/minor base image upgrades on upstream main",
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["major", "minor"],
       "matchBaseBranches": ["main"],
       "matchRepositories": ["opendatahub-io/notebooks"],
+      "matchPackageNames": ["!/^quay\\.io\\/opendatahub\\//"],
       "enabled": true,
     },
     {
       // Renovate forbids combining matchUpdateTypes + ignoreUnstable in one rule,
-      // so unstable (EA prerelease) opt-in lives in its own rule.
+      // so legacy EA prerelease opt-in lives in its own rule (channel numeric tags
+      // are not EA semver and are unaffected).
       "description": "Allow unstable (EA) base image tags on upstream main",
       "matchManagers": ["custom.regex"],
       "matchBaseBranches": ["main"],
@@ -246,14 +329,56 @@
       "allowedVersions": "/^43$/",
     },
     {
+      // Digest-only FROM lines track the registry default tag; quay.io/centos/centos
+      // now resolves stream10.  Keep stream9@sha256 in Dockerfiles and block tag bumps.
+      "description": "Pin CentOS Stream base to stream9 (c9s only; no stream10)",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["quay.io/centos/centos"],
+      "allowedVersions": "/^stream9$/",
+      "pinDigests": true,
+    },
+    {
       "description": "Track registry.redhat.io base images",
       "matchManagers": ["custom.regex"],
       "matchDatasources": ["docker"],
       // matchPackageNames supports exact, glob, regex (/pattern/), and negation (!)
       // https://docs.renovatebot.com/configuration-options/#matchpackagenames
       "matchPackageNames": ["/^registry\\.redhat\\.io\\/rhai\\//"],
+      // Red Hat also publishes timestamp-only tags.  Exclude those aliases so
+      // Renovate compares structured release tags instead of treating a Unix
+      // timestamp as a new major version and hitting maxMajorIncrement.
+      // For example, GA uses
+      // registry.redhat.io/rhai/base-image-cuda-rhel9:3.0.2-1782929069.
+      // EA tags are published separately under rhai-early-access, e.g.
+      // registry.redhat.io/rhai-early-access/base-image-rocm-7.14-rhel9:3.6.0-ea.1-1788988352,
+      // and are outside this stable rhai rule.
+      // Use regex versioning so timestamp-only registry aliases are rejected
+      // before Docker versioning interprets them as huge major versions.
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$",
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+-\\d+$/",
       "groupName": "Red Hat registry base images",
+      "pinDigests": true,
       "semanticCommits": "enabled",
+    },
+    {
+      // uses-with dep from golangci-lint-action version: input; see cilium/cilium@4127ed6
+      description: "Do not pin digest for golangci-lint uses-with dep",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["golangci/golangci-lint"],
+      // matchDepTypes: ["uses-with"],  // do NOT add — PR dry-runs still hit branch
+      // update failure with this set; Cilium uses package name + pinDigests only
+      pinDigests: false,
+    },
+    {
+      // fullsend is upgraded by changing fullsend_ref in repos.yaml and running
+      // `fullsend repos install`, which rewrites the fullsend workflow files and
+      // .fullsend/config.yaml from the new version's templates. A bump of the
+      // `uses:` pin alone leaves those files, repos.yaml and the agent source
+      // pins in repos.yaml on different fullsend versions.
+      description: "Do not bump fullsend-ai/fullsend; upgrade it through repos.yaml and the fullsend installer",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["fullsend-ai/fullsend"],
+      enabled: false,
     },
   ],
 

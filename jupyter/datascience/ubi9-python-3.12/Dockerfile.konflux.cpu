@@ -248,9 +248,6 @@ if [ "$TARGETARCH" = "ppc64le" ]; then
         --extra-index-url https://pypi.org/simple \
         --build-constraint build_constraints.txt \
         --requirements=./pylock.toml
-
-# uv and uvx are only needed while building the image.
-rm -f /opt/app-root/bin/uv /opt/app-root/bin/uvx
 elif [ "$TARGETARCH" = "s390x" ]; then
     unset CFLAGS CXXFLAGS
     GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1 \
@@ -264,6 +261,9 @@ else
         --verify-hashes --compile-bytecode --index-strategy=unsafe-best-match \
         --requirements=./pylock.toml
 fi
+# uv and uvx are only needed while building the image. This must run on every
+# architecture, so it stays outside the TARGETARCH branches above.
+rm -f /opt/app-root/bin/uv /opt/app-root/bin/uvx
 mkdir /opt/app-root/runtimes
 mkdir /opt/app-root/pipeline-runtimes
 rm /opt/app-root/share/jupyter/metadata/runtime-images/*.json

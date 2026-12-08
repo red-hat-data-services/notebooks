@@ -2,6 +2,22 @@
 
 extends: default
 
+ignore: |
+  # Synced from konflux-central; never modify in this repo directly.
+  .tekton/
+  # Machine-generated RPM lockfiles (non-configurable indentation).
+  **/rpms.lock.yaml
+  # Python virtualenv (gitignored; absent in CI lint job).
+  .venv/
+  # Rendered by fullsend from repos.yaml. The next `fullsend repos install`
+  # overwrites hand edits, so lint fixes made in these files do not last.
+  # fullsend-fork-pr.yaml is added by an install at v0.58.0 or later.
+  .fullsend/config.yaml
+  .github/workflows/fullsend.yaml
+  .github/workflows/fullsend-fork-pr.yaml
+  .github/workflows/fullsend-poll-jira.yml
+  .github/workflows/prioritize.yml
+
 rules:
   line-length: disable
   new-line-at-end-of-file:
@@ -11,3 +27,6 @@ rules:
     ignore:
       # generated file
       - 'pnpm-lock.yaml'
+      # synced from opendatahub-io/security-config, protected by org push ruleset
+      - '.coderabbit.yaml'
+      - 'semgrep.yaml'

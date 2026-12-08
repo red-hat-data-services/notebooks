@@ -4,6 +4,19 @@
 SCRIPT_DIR=$(dirname -- "$0")
 source ${SCRIPT_DIR}/utils/*.sh
 
+# CWE-306 (RHAIENG-5643): rserver must not bind all interfaces. rserver
+# resolves --www-address via getaddrinfo, which fails for 127.0.0.1 in
+# IPv6-only environments (AI_ADDRCONFIG), so pick the loopback family that
+# is actually configured here and align the nginx upstream to the same
+# address (run-nginx.sh rewrites it from RSTUDIO_NGINX_UPSTREAM).
+if [ -f /proc/net/if_inet6 ] && [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null)" != "1" ]; then
+    export RSTUDIO_WWW_ADDRESS="::1"
+    export RSTUDIO_NGINX_UPSTREAM="[::1]:8787"
+else
+    export RSTUDIO_WWW_ADDRESS="127.0.0.1"
+    export RSTUDIO_NGINX_UPSTREAM="127.0.0.1:8787"
+fi
+
 # Start nginx and supervisord
 run-nginx.sh &
 /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf &
