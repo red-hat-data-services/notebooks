@@ -558,8 +558,8 @@ torch==2.11.0 ; python_full_version == '3.12.*' and implementation_name == 'cpyt
     --hash=sha256:d215e4b948777099737db5b80fbb287acbfd196544da6502b78c1e648e7f4016
 torchvision==0.26.0+rhaiv.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:dcfef9e46fee106eb4fc719eeca716882127814ac3dd08c8d4e7c69c15ee7575
-tornado==6.5.8 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:d557a2a92534afea3976245a1a08910d6a6eefaab6a63873430c5f7bb47caa6b
+tornado==6.6.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:83f0dbc0b8af550c3868af2d9f73b043e2b90e701afc9e071cbe87f5464e000f
 tqdm==4.70.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:8a5a8e1ada0b61eee7c4ed77e953370e1c79ff401bbc0f8fb19bb8c2461eab7d
 traitlets==5.15.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
