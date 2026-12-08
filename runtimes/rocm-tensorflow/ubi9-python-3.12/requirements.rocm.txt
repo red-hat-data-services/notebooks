@@ -67,8 +67,8 @@ comm==0.2.3 ; python_full_version == '3.12.*' and implementation_name == 'cpytho
     --hash=sha256:55375ea1a994ce38306eda8a4f75080bc4f8f57fcc40ab58d7d50cb05c96d66e
 contourpy==1.3.3 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:9dad6481a11e66d0e785814dc3165175339e5986aac33e4775247d47fbb69813
-cryptography==48.0.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:7a1c6fcb5dfc4248548ab8f8aa7a2c48c564965ff2180dabf646499379902c74
+cryptography==50.0.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:c9a72666dff66806837e9218db5560b3a95924787787bc41575f45f33b164c70
 cycler==0.12.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:d36a25002ac5dbff698eef9040f2904b5ba53bbcef550cee2cc62a5987552d9f
 dask==2026.7.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
@@ -83,8 +83,8 @@ defusedxml==0.7.1 ; python_full_version == '3.12.*' and implementation_name == '
     --hash=sha256:ab64aaa385baa4f99385975d41bf8d46aa35209475e6d4caf60de9c2bb25ce3a
 dill==0.3.9 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:d28fd25115a4bf57db42d9a9639e68408cbfda43560654bd3aecde0f0db66d3c
-dnspython==2.9.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:a4f47c80e10f4ecc614628f63b055f0a661a406691f25bf776f29d9c37053991
+dnspython==2.9.2 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:594068773d1f42357c8822490432c7dea7510caa06c089754c83cd9688c680b4
 docker==7.2.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:95c23ccae8d846b50ca4827baa83f876460886e45cd5626ec6bc4bf05cb2ae22
 durationpy==0.10 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux' \
@@ -390,8 +390,8 @@ skops==0.14.0 ; python_full_version == '3.12.*' and implementation_name == 'cpyt
     --hash=sha256:8f5fe92816f9d5333c73a863806541022a28cfbe9636f68a2f52516fe9e405b7
 smmap==5.0.3 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:183ef05d41b1770b56fa213683c228266dc25932e2233b1f20ef29fdd52f13cd
-soupsieve==2.8.4 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:120c09ca70c1530abcf0fc740ee726dccc3a946c682095955e280f177221a2c3
+soupsieve==4.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:e36c2ac30022a31dde7e118c7670f1db9c2e6a9233a56633b7fc7f2ee8d5282c
 sqlalchemy==2.0.54 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:d20c0692d098e6a0f67002d5c2c1b1ee7a3096da777a07b4e99c66e8ec13bdf9
 sqlparse==0.6.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
@@ -421,8 +421,8 @@ toml==0.10.2 ; python_full_version == '3.12.*' and implementation_name == 'cpyth
     --hash=sha256:c8d5c485eaba21cd2457006d0141913c8ae47f2e703bf6a65d7063962f0aa488
 toolz==1.1.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:6337690f61f68c808f77c2d4567d1aa6acb84481c2cab597a3ff52f10ff08dcd
-tornado==6.5.8 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:d557a2a92534afea3976245a1a08910d6a6eefaab6a63873430c5f7bb47caa6b
+tornado==6.6.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:83f0dbc0b8af550c3868af2d9f73b043e2b90e701afc9e071cbe87f5464e000f
 tqdm==4.70.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:8a5a8e1ada0b61eee7c4ed77e953370e1c79ff401bbc0f8fb19bb8c2461eab7d
 traitlets==5.15.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
