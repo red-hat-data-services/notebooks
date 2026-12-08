@@ -107,4 +107,7 @@ nltk>=3.10.4
 # Prevent an accidental downgrade from the rhoai-3.5 baseline during lock refreshes.
 kfp>=2.17.0
 
+# RHAI-148663 et al.: CVE-2026-126191 soupsieve regex backtracking DoS in selector compilation (fixed in 3.0)
+soupsieve>=3.0
+
 # --- General floors ---
