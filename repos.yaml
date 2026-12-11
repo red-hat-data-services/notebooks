@@ -59,8 +59,7 @@ defaults:
             "https://github.com/red-hat-data-services/notebooks/")
             AND statusCategory != Done
             AND ((issuetype = Vulnerability AND "Update Stream" ~ "\"rhoai-3.5\"")
-            OR (issuetype != Vulnerability AND (fixVersion in ("rhoai-3.5", "3.5 GA RHOAI RELEASE", "3.5.1 GA RHOAI", "3.5.2 GA RHOAI", "3.5.3 GA RHOAI", "3.5.4 GA RHOAI", "3.5.5 GA RHOAI", "3.5.6 GA RHOAI", "3.5.7 GA RHOAI")
-            OR affectedVersion in ("rhoai-3.5", "3.5 GA RHOAI RELEASE", "3.5.1 GA RHOAI", "3.5.2 GA RHOAI", "3.5.3 GA RHOAI", "3.5.4 GA RHOAI", "3.5.5 GA RHOAI", "3.5.6 GA RHOAI", "3.5.7 GA RHOAI"))))
+            OR (issuetype != Vulnerability AND summary ~ "rhoai-3.5"))
             ORDER BY updated DESC
     # Jira users who may start agents from an RHAI issue, by Jira account
     # ID (the last part of the user's Jira profile URL), each with the
