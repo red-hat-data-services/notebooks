@@ -185,7 +185,7 @@ Downstream Tekton/buildah flows that use `konflux.*.conf` via `--build-arg-file`
 
 For local-build gotchas and when to use each variant, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-For hermetic build internals (cachi2.env injection, RPM prefetch paths, module_hotfixes pattern), see [`docs/hermetic-guide.md`](hermetic-guide.md).
+For hermetic build internals (prefetch.env injection, RPM prefetch paths, module_hotfixes pattern), see [`docs/hermetic-guide.md`](hermetic-guide.md).
 
 ### Pipeline generation
 
