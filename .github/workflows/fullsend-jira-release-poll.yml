@@ -21,11 +21,26 @@ jobs:
           - rhoai-3.6
           - rhoai-3.7
     steps:
-      - name: Dispatch release poll
+      - name: Dispatch configured release poll
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ matrix.branch }}
         run: |
+          workflow_path=".github/workflows/fullsend-poll-jira.yml"
+          config_path=".fullsend/config.yaml"
+
+          if ! gh api --silent \
+            "repos/${GITHUB_REPOSITORY}/contents/${workflow_path}?ref=${BRANCH}"; then
+            echo "::notice title=Fullsend not ready::${BRANCH} has no ${workflow_path}; skipping."
+            exit 0
+          fi
+
+          if ! gh api --silent \
+            "repos/${GITHUB_REPOSITORY}/contents/${config_path}?ref=${BRANCH}"; then
+            echo "::notice title=Fullsend not ready::${BRANCH} has no ${config_path}; skipping."
+            exit 0
+          fi
+
           gh workflow run fullsend-poll-jira.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref "$BRANCH"
