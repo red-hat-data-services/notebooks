@@ -24,10 +24,10 @@ if [ "$(uname -m)" = "s390x" ]; then
     printf '#!/bin/sh\necho "mongocli not supported on s390x"\n' > /tmp/mongocli
     chmod +x /tmp/mongocli
 else
-    export GOCACHE=/cachi2/output/deps/gomod
-    export GOMODCACHE=/cachi2/output/deps/gomod/pkg/mod
-    export GOPATH=/cachi2/output/deps/gomod
-    export GOPROXY=file:///cachi2/output/deps/gomod/pkg/mod/cache/download
+    export GOCACHE=/prefetch/output/deps/gomod
+    export GOMODCACHE=/prefetch/output/deps/gomod/pkg/mod
+    export GOPATH=/prefetch/output/deps/gomod
+    export GOPROXY=file:///prefetch/output/deps/gomod/pkg/mod/cache/download
     CGO_ENABLED=1 GOOS=linux go build -a -tags strictfipsruntime -o /tmp/mongocli ./cmd/mongocli/
 fi
 EOF
@@ -45,7 +45,7 @@ WORKDIR /opt/app-root/bin
 USER 0
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -75,8 +75,8 @@ COPY ${MINIMAL_SOURCE_CODE}/start-notebook.sh ./
 
 USER 0
 
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -175,7 +175,7 @@ umask 0002
 echo "Installing trustworthy-ai stack"
 python3 -m pip install --no-index \
     --no-deps --no-cache-dir \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirement ./requirements-trustyai.txt
 
 # uv and uvx are only needed while building the image.

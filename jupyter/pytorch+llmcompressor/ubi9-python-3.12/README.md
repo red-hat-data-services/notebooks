@@ -39,7 +39,7 @@ git commit -m "Bump mongocli submodule to vX.Y.Z"
 
 - **Dockerfile.cuda** (and related):
   - `COPY prefetch-input/mongocli` into the builder stage (no `curl`/download).
-  - Sources `/cachi2/env` when present (Konflux injects this so `go build` uses the prefetched module cache).
+  - Sources `/prefetch/prefetch.env` when present (Konflux injects this so `go build` uses the prefetched module cache).
   - Builds with `-tags strictfipsruntime` for FIPS.
 
 Ensure the Konflux **clone** step fetches submodules so `prefetch-input/mongocli` is populated in the build context.

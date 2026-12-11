@@ -15,7 +15,7 @@ WORKDIR /opt/app-root/bin
 USER 0
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -68,7 +68,7 @@ set -Eeuxo pipefail
 echo "Installing software and packages"
 python3 -m pip install --no-index \
     --no-deps --no-cache-dir \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirement ./requirements.txt
 
 # uv and uvx are only needed while building the image.

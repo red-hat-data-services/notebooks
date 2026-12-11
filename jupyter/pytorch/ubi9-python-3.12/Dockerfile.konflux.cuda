@@ -21,10 +21,10 @@ WORKDIR /tmp/mongocli-src
 
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-export GOCACHE=/cachi2/output/deps/gomod
-export GOMODCACHE=/cachi2/output/deps/gomod/pkg/mod
-export GOPATH=/cachi2/output/deps/gomod
-export GOPROXY=file:///cachi2/output/deps/gomod/pkg/mod/cache/download
+export GOCACHE=/prefetch/output/deps/gomod
+export GOMODCACHE=/prefetch/output/deps/gomod/pkg/mod
+export GOPATH=/prefetch/output/deps/gomod
+export GOPROXY=file:///prefetch/output/deps/gomod/pkg/mod/cache/download
 CGO_ENABLED=1 GOOS=linux go build -a -tags strictfipsruntime -o /tmp/mongocli ./cmd/mongocli/
 EOF
 
@@ -41,7 +41,7 @@ WORKDIR /opt/app-root/bin
 
 USER 0
 
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # COPY committed lockfile so this layer invalidates when RPM prefetch input changes.
@@ -67,8 +67,8 @@ USER 0
 
 WORKDIR /opt/app-root/bin
 
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Invalidate cached layer when RPM prefetch input changes.
@@ -156,7 +156,7 @@ umask 0002
 echo "Installing software and packages"
 python3 -m pip install --no-index \
     --no-deps --no-cache-dir \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirement ./requirements.txt
 
 # uv and uvx are only needed while building the image.
