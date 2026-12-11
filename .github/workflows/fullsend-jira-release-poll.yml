@@ -1,0 +1,31 @@
+name: fullsend Jira release poll
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        branch:
+          - rhoai-2.25
+          - rhoai-3.5
+          - rhoai-3.6
+          - rhoai-3.7
+    steps:
+      - name: Dispatch release poll
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          gh workflow run fullsend-poll-jira.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$BRANCH"
