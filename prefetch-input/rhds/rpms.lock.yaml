@@ -60,6 +60,13 @@ arches:
     name: adobe-mappings-pdf
     evr: 20180407-10.el9
     sourcerpm: adobe-mappings-pdf-20180407-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 856543
+    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
+    name: adobe-source-code-pro-fonts
+    evr: 2.030.1.050-12.el9.1
+    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/a/adwaita-cursor-theme-40.1.1-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 671139
@@ -207,13 +214,13 @@ arches:
     name: copy-jdk-configs
     evr: 4.0-3.el9
     sourcerpm: copy-jdk-configs-4.0-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/cpp-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 10795955
-    checksum: sha256:fd6561d7ca6a5ec7a9d9c17c623d97c24eec8f6c8de91081ba95343ebd0de7c2
+    size: 10786326
+    checksum: sha256:e377de112511f81534a040661dd654e42c5fac15a17c72c2d99a7833fb4ece15
     name: cpp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/c/criu-3.19-1.3.el9_6.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 553589
@@ -361,27 +368,27 @@ arches:
     name: gawk-all-langpacks
     evr: 5.1.0-6.el9
     sourcerpm: gawk-5.1.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 31300907
-    checksum: sha256:0adab9938458e552e3d5433c668d7abb946be0a81b2b510a201136efbca51601
+    size: 31255405
+    checksum: sha256:a3ceedbc055f16a9f2e6a03ef59832fb7ad196b8a0272e52d69c7b0502de8f81
     name: gcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-c++-11.5.0-5.el9_5.aarch64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-c++-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 12999288
-    checksum: sha256:a9ff0bd2a2b3483e07dcf87f8137a6358f36f5300c934b90500f119f884e3463
+    size: 12989582
+    checksum: sha256:e9c9ccc3ea93f2e220155d943fab2bcba8aabdd6e11ad299650df5604af4e2fc
     name: gcc-c++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-5.el9_5.aarch64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 42047
-    checksum: sha256:a0bf9c6f269440a530dbd57274fd79f0c5e9b463d907c4810affd33ee59a28d6
+    size: 32281
+    checksum: sha256:e16b3ebf1b6c3ea8f2b648613b8567047f18a07eab0ba6b280db034fbc927f03
     name: gcc-plugin-annobin
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gdk-pixbuf2-2.42.6-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 500815
@@ -410,27 +417,27 @@ arches:
     name: ghc-srpm-macros
     evr: 1.5.0-6.el9
     sourcerpm: ghc-srpm-macros-1.5.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.4.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 43598
-    checksum: sha256:9fa3d6bedbeb14ca4f7eb842ead775290c52db8e785a31cd0547a5e9cb5af04f
+    size: 42851
+    checksum: sha256:832a7b1bf473d8b0b2be7fe4f12b873e0b774c0363e1a91f9d19b8af177c7095
     name: ghostscript
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.aarch64.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.4.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13096
-    checksum: sha256:752b2b3b26b4fa3cdbe47d54a9216a911ded38a8bdaf34e8f5b096dbbac9c3f4
+    size: 11796
+    checksum: sha256:ea25a949a446956cf2b6b813621a8954849b565108bdbd1c67972061eafd9054
     name: ghostscript-tools-fonts
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.aarch64.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.4.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13070
-    checksum: sha256:536527f15af3f52f79278c41c1df1aeb71eadec818d3bae25b394a5fadad276d
+    size: 11770
+    checksum: sha256:425505a50bc9bcd6728dae07f480eb14b1ea8bf70cea2d0c7b4d846a7a045a3d
     name: ghostscript-tools-printing
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/giflib-5.2.1-9.el9_6.2.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 47941
@@ -487,20 +494,20 @@ arches:
     name: gsm
     evr: 1.0.19-6.el9
     sourcerpm: gsm-1.0.19-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 1459092
-    checksum: sha256:d616f30eb779da4c44b6247992f9f24bf9e66007339fc09aad25f68ceeec850d
+    size: 1450920
+    checksum: sha256:88c08e5fe71bbe39632ae0198361bbc1e3f4527c6c79d592ed07c5d9e5a9ce65
     name: gstreamer1
-    evr: 1.22.12-3.el9
-    sourcerpm: gstreamer1-1.22.12-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.1.aarch64.rpm
+    evr: 1.22.12-3.el9_6.1
+    sourcerpm: gstreamer1-1.22.12-3.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.3.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2220943
-    checksum: sha256:a8ed76fbe989d14c2b0eedbf47ab3c128161f84f8492f3d37692c84f380b7b17
+    size: 2222003
+    checksum: sha256:105415035651ef8bc09b5b9e22a9e1b36e5af585daf7d7acc9d2b31c803a9703
     name: gstreamer1-plugins-base
-    evr: 1.22.12-5.el9_6.1
-    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.1.src.rpm
+    evr: 1.22.12-5.el9_6.3
+    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/g/gtk-update-icon-cache-3.24.31-6.el9_6.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 32574
@@ -564,13 +571,13 @@ arches:
     name: jbigkit-libs
     evr: 2.1-23.el9
     sourcerpm: jbigkit-2.1-23.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/k/kernel-headers-5.14.0-570.161.1.el9_6.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/k/kernel-headers-5.14.0-570.162.1.el9_6.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2985409
-    checksum: sha256:44d268d3449eaab91f4d68653e8f10dca5739b75e8b67fb92d25cb313a7c78d2
+    size: 2930105
+    checksum: sha256:1f235f530ee8270f2ee041f073f5ab23d69916db87922a6280c18077fb8b7fa0
     name: kernel-headers
-    evr: 5.14.0-570.161.1.el9_6
-    sourcerpm: kernel-5.14.0-570.161.1.el9_6.src.rpm
+    evr: 5.14.0-570.162.1.el9_6
+    sourcerpm: kernel-5.14.0-570.162.1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/k/kernel-srpm-macros-1.0-13.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 17792
@@ -725,13 +732,13 @@ arches:
     name: libappstream-glib
     evr: 0.7.18-5.el9_4
     sourcerpm: libappstream-glib-0.7.18-5.el9_4.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libasan-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libasan-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 413819
-    checksum: sha256:3febfe157847f68e8c94796eb4a0e2d4c3c660b33c91ad068dd75f785ae76fa0
+    size: 403908
+    checksum: sha256:54ee00637175b3a10e93ec6a0c85e8cf9b25f08d9155c10f134b9c25de53e275
     name: libasan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libasyncns-0.8-22.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 32634
@@ -816,13 +823,13 @@ arches:
     name: libglvnd-glx
     evr: 1:1.3.4-1.el9
     sourcerpm: libglvnd-1.3.4-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.4.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3313032
-    checksum: sha256:34f5d1ca4ef982d8858096df23c350efafa1920eceb5eb3ef9addaae42ae7e6b
+    size: 3311688
+    checksum: sha256:16e2208d6b2372c20b17a8da5cdb6282baed408223193f80722966fb6891a48f
     name: libgs
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libgsf-1.14.47-5.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 258119
@@ -942,13 +949,13 @@ arches:
     name: libsoup
     evr: 2.72.0-10.el9_6.14
     sourcerpm: libsoup-2.72.0-10.el9_6.14.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libstdc++-devel-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libstdc++-devel-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2526795
-    checksum: sha256:83a2006137335a9b17a05a02a54481abcdfd295b280b924c51caaacd7bf07ad6
+    size: 2514426
+    checksum: sha256:681ccb9821f9845a311ffc8551bfafab1a3b79612729e1fddb815ccceaf98a4c
     name: libstdc++-devel
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libstemmer-0-18.585svn.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 86269
@@ -984,6 +991,13 @@ arches:
     name: libtool
     evr: 2.4.6-46.el9
     sourcerpm: libtool-2.4.6-46.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libtool-ltdl-2.4.6-46.el9.aarch64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 37581
+    checksum: sha256:85f38e641398438f7f08526d7003f47e47a14369798464fd67c465134258e964
+    name: libtool-ltdl
+    evr: 2.4.6-46.el9
+    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libtracker-sparql-3.1.2-3.el9_1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 328256
@@ -991,13 +1005,13 @@ arches:
     name: libtracker-sparql
     evr: 3.1.2-3.el9_1
     sourcerpm: tracker-3.1.2-3.el9_1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libubsan-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libubsan-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 183667
-    checksum: sha256:0751fe4ed4571b48dbca8664a16b410030ec76e2f5d71234807751458d717f31
+    size: 173842
+    checksum: sha256:aeecfd0acc43e6ba384fb0eccab7788a7f25deef88f34b1ec1f8a5ff172d3284
     name: libubsan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/l/libuv-1.42.0-2.el9_4.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 150129
@@ -1248,6 +1262,13 @@ arches:
     size: 3631738
     checksum: sha256:0ec46541ff267333226709485b3a827acc38497b10c1d431bf001df982ce7586
     name: openblas-openmp
+    evr: 0.3.26-2.el9
+    sourcerpm: openblas-0.3.26-2.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/o/openblas-openmp64-0.3.26-2.el9.aarch64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 3544936
+    checksum: sha256:58375d20a4bf7aac5fbf45b73dd5bb1a8bc641e0b97b2b5d4ba3c16d80311c07
+    name: openblas-openmp64
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/o/openblas-serial-0.3.26-2.el9.aarch64.rpm
@@ -4540,13 +4561,6 @@ arches:
     name: acl
     evr: 2.4.0-0.el9_6.1
     sourcerpm: acl-2.4.0-0.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 856543
-    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
-    name: adobe-source-code-pro-fonts
-    evr: 2.030.1.050-12.el9.1
-    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/a/alternatives-1.24-2.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 42137
@@ -4869,13 +4883,13 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/g/glib-networking-2.68.3-3.el9.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/g/glib-networking-2.68.3-3.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 193524
-    checksum: sha256:d101fdd7406da55e5b31868ec2a8c4cc69ae5017b57c14d3d75d1f372cca1c32
+    size: 186606
+    checksum: sha256:c2460c1d85c6fca2e0420c5eafea428539038e45226ad61b0111292665c1d0c1
     name: glib-networking
-    evr: 2.68.3-3.el9
-    sourcerpm: glib-networking-2.68.3-3.el9.src.rpm
+    evr: 2.68.3-3.el9_6.1
+    sourcerpm: glib-networking-2.68.3-3.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/g/glib2-2.68.4-16.el9_6.8.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 2737365
@@ -5058,13 +5072,13 @@ arches:
     name: kmod-libs
     evr: 28-10.el9
     sourcerpm: kmod-28-10.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.2.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.3.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 785870
-    checksum: sha256:76017c6f14b3768d495277c5af0e35bd60310f00703461ca3a16186f3809b894
+    size: 789548
+    checksum: sha256:c543f743efda33d9ea55d5e05f0612a276dd8159d2748eae463281a57f65ccc4
     name: krb5-libs
-    evr: 1.21.1-8.el9_6.2
-    sourcerpm: krb5-1.21.1-8.el9_6.2.src.rpm
+    evr: 1.21.1-8.el9_6.3
+    sourcerpm: krb5-1.21.1-8.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/less-590-5.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 169771
@@ -5093,13 +5107,13 @@ arches:
     name: libassuan
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libatomic-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libatomic-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 30699
-    checksum: sha256:11f6a22c1408245ca361984716b963170e5337a0764bd77c2e8951f0684ece25
+    size: 20937
+    checksum: sha256:d0fdce345f3b1bb9ac34e522051dd8a3e697c79af9e9f7373824fd615c202a2c
     name: libatomic
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libattr-2.5.1-3.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 20696
@@ -5205,13 +5219,13 @@ arches:
     name: libfido2
     evr: 1.13.0-2.el9
     sourcerpm: libfido2-1.13.0-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgcc-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgcc-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 83463
-    checksum: sha256:3825a3137d6d3d8da38df5985581fd160a472eef8b929bb02f6e51a49ee6343e
+    size: 72308
+    checksum: sha256:d78df3bb93a7236ff022e1286efb6bd0b717f11118c59ce18e34fbf934b30a5e
     name: libgcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgcrypt-1.10.0-11.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 463379
@@ -5219,20 +5233,20 @@ arches:
     name: libgcrypt
     evr: 1.10.0-11.el9_6.1
     sourcerpm: libgcrypt-1.10.0-11.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgfortran-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgfortran-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 439728
-    checksum: sha256:a6c2a272c25b60743c057ae3e1c011a8f5fddc15550f0232344dea7273b7319b
+    size: 429771
+    checksum: sha256:9cd3a7caf4ac7de51abbc520abb6864a2b757e098c54902316a4d72f6e985152
     name: libgfortran
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgomp-11.5.0-5.el9_5.aarch64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgomp-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 267717
-    checksum: sha256:417eeb095770944a0c25551771d9ae2ea367b3c979eba9da8a529957f49bafa5
+    size: 257009
+    checksum: sha256:08ea2203b150e00f27fd5fced51cfecf8e72b4bacdca9ad05d371421a116d1b2
     name: libgomp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libgpg-error-1.42-5.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 222476
@@ -5387,13 +5401,13 @@ arches:
     name: libssh-config
     evr: 0.10.4-15.el9_6.1
     sourcerpm: libssh-0.10.4-15.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libstdc++-11.5.0-5.el9_5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libstdc++-11.5.0-6.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 719222
-    checksum: sha256:e37944a122f5b113e20757ab905462c9c01b18811eeec2e43ffbf71e2bd2861a
+    size: 706807
+    checksum: sha256:1e21c7f42f19be0759ba4bf47d24d793a81a5d16ecdc85bf0c702a42019f3cbe
     name: libstdc++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libtasn1-4.16.0-9.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 77910
@@ -5408,13 +5422,6 @@ arches:
     name: libtdb
     evr: 1.4.12-1.el9
     sourcerpm: libtdb-1.4.12-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libtool-ltdl-2.4.6-46.el9.aarch64.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 37581
-    checksum: sha256:85f38e641398438f7f08526d7003f47e47a14369798464fd67c465134258e964
-    name: libtool-ltdl
-    evr: 2.4.6-46.el9
-    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/l/libunistring-0.9.10-15.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 503151
@@ -5947,13 +5954,6 @@ arches:
     name: openblas-devel
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/codeready-builder/os/Packages/o/openblas-openmp64-0.3.26-2.el9.aarch64.rpm
-    repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
-    size: 3544936
-    checksum: sha256:58375d20a4bf7aac5fbf45b73dd5bb1a8bc641e0b97b2b5d4ba3c16d80311c07
-    name: openblas-openmp64
-    evr: 0.3.26-2.el9
-    sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/codeready-builder/os/Packages/o/openblas-openmp64_-0.3.26-2.el9.aarch64.rpm
     repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
     size: 3543050
@@ -6070,6 +6070,13 @@ arches:
     name: adobe-mappings-pdf
     evr: 20180407-10.el9
     sourcerpm: adobe-mappings-pdf-20180407-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 856543
+    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
+    name: adobe-source-code-pro-fonts
+    evr: 2.030.1.050-12.el9.1
+    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/a/adwaita-cursor-theme-40.1.1-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 671139
@@ -6217,13 +6224,13 @@ arches:
     name: copy-jdk-configs
     evr: 4.0-3.el9
     sourcerpm: copy-jdk-configs-4.0-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/cpp-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 9618370
-    checksum: sha256:03758628df2352ad0e3e08431ec3f49fc5d78ace61252ab6e2b3fdd1b953d406
+    size: 9600713
+    checksum: sha256:c6430b4d852a0ea22281ccf1b9b1a6ae0f318441b6661c991561126611ce873e
     name: cpp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/c/criu-3.19-1.3.el9_6.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 602037
@@ -6371,27 +6378,27 @@ arches:
     name: gawk-all-langpacks
     evr: 5.1.0-6.el9
     sourcerpm: gawk-5.1.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 29056841
-    checksum: sha256:0fcf323be8d8b1f9debf35a7cfd37fcf9ba9e724d7f61159ae947d9772867e2a
+    size: 29044179
+    checksum: sha256:92ede30f913bc38c83573b8dece33128ac9a3b92db8f7f0d2bf395e2b0035d6b
     name: gcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-c++-11.5.0-5.el9_5.ppc64le.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-c++-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 11746031
-    checksum: sha256:3647a24b0173cef50a7a07d5fb5fe624ab4e60f4d3fa9396de8361dd54fd4cab
+    size: 11731837
+    checksum: sha256:cbfdab6ae27a475cdf2aee21df6f7f3ddf9bed687e082c83cb2f1ee47bf9b65d
     name: gcc-c++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-5.el9_5.ppc64le.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 44392
-    checksum: sha256:3df0bba777078785e3fc3d150c43c1e68a8956114c83ebf8a65d943f5525c5b7
+    size: 34764
+    checksum: sha256:5b4af4957491be72bd6c50c6b531577372fc9f655bab7e2b9c447e5461107c79
     name: gcc-plugin-annobin
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gdk-pixbuf2-2.42.6-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 509637
@@ -6420,27 +6427,27 @@ arches:
     name: ghc-srpm-macros
     evr: 1.5.0-6.el9
     sourcerpm: ghc-srpm-macros-1.5.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 43535
-    checksum: sha256:d6ed27b5fa6825c819adf361e5e13cf3a1885120fb8f71de222c6084fe0c8e97
+    size: 42805
+    checksum: sha256:9d973f1c0fadd16f37223584ce4c5c29058f68b55c2514a1bb1d6297c9421bbc
     name: ghostscript
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.ppc64le.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13116
-    checksum: sha256:c19f7a93edc10401b2a42e52d5e78f522c0c80b8ff85edeec05e51403085b2b5
+    size: 11820
+    checksum: sha256:3b64dc17b1a659aa0571844f3b4c62d1abba35981b4aa25b61fba9a299043875
     name: ghostscript-tools-fonts
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.ppc64le.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13090
-    checksum: sha256:683705d24cc36809e9ce9eab19fd397ef15feb45b88de53e476561cab3f53c76
+    size: 11796
+    checksum: sha256:4a2e5a75c1d703f084e9dd5585af106e8ebc78e14c398d1897d1ac2a469f6ad7
     name: ghostscript-tools-printing
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/giflib-5.2.1-9.el9_6.2.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 51546
@@ -6497,20 +6504,20 @@ arches:
     name: gsm
     evr: 1.0.19-6.el9
     sourcerpm: gsm-1.0.19-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 1548353
-    checksum: sha256:5b4020496eb8e5de228509696669828b4fc77644f15169b72f1b4e0a7749b519
+    size: 1537998
+    checksum: sha256:8e2a7ce41922515334f6b52b19424e048612dc337c4ea1fc839b081fabefd21e
     name: gstreamer1
-    evr: 1.22.12-3.el9
-    sourcerpm: gstreamer1-1.22.12-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.1.ppc64le.rpm
+    evr: 1.22.12-3.el9_6.1
+    sourcerpm: gstreamer1-1.22.12-3.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.3.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2375826
-    checksum: sha256:8ae376c4553a260ed434a9b4ba3c28569c793b282634aa6cad9c2e0c413ae70f
+    size: 2376615
+    checksum: sha256:e41631f13431049ee06d2d046aac181e8517896ef2e8f50e72e9ab92b32c0af0
     name: gstreamer1-plugins-base
-    evr: 1.22.12-5.el9_6.1
-    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.1.src.rpm
+    evr: 1.22.12-5.el9_6.3
+    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/g/gtk-update-icon-cache-3.24.31-6.el9_6.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 33914
@@ -6574,13 +6581,13 @@ arches:
     name: jbigkit-libs
     evr: 2.1-23.el9
     sourcerpm: jbigkit-2.1-23.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/k/kernel-headers-5.14.0-570.161.1.el9_6.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/k/kernel-headers-5.14.0-570.162.1.el9_6.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3007097
-    checksum: sha256:8a6664c0f24815960032617fa20683216c5b232c44a589580d6b49f8c2ceace7
+    size: 2951809
+    checksum: sha256:9a2d63b9fb7881fd07cbf1415cb5ddd0db046432cb7e284d9da973324c21569f
     name: kernel-headers
-    evr: 5.14.0-570.161.1.el9_6
-    sourcerpm: kernel-5.14.0-570.161.1.el9_6.src.rpm
+    evr: 5.14.0-570.162.1.el9_6
+    sourcerpm: kernel-5.14.0-570.162.1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/k/kernel-srpm-macros-1.0-13.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 17792
@@ -6735,13 +6742,13 @@ arches:
     name: libappstream-glib
     evr: 0.7.18-5.el9_4
     sourcerpm: libappstream-glib-0.7.18-5.el9_4.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libasan-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libasan-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 445773
-    checksum: sha256:eafcdab019e14b3f7f575f8bf66b611b26f1f77193cfec767401e92fd1f1e2d9
+    size: 435856
+    checksum: sha256:a1c8513388174a0e26d381a608fb97387c0b35721b5ee1a6c37cfc52a2baf53a
     name: libasan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libasyncns-0.8-22.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 34148
@@ -6826,13 +6833,13 @@ arches:
     name: libglvnd-glx
     evr: 1:1.3.4-1.el9
     sourcerpm: libglvnd-1.3.4-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3633522
-    checksum: sha256:000891a684b07c8b245bc8c8d5679f0581df0e89a6d5422c7ee2b10bfb68199e
+    size: 3634499
+    checksum: sha256:bd9f231ef1dc208bf7478de026ccb7106b972ce5ef383eac65fcc5da4fc2a74f
     name: libgs
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libgsf-1.14.47-5.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 273172
@@ -6952,13 +6959,13 @@ arches:
     name: libsoup
     evr: 2.72.0-10.el9_6.14
     sourcerpm: libsoup-2.72.0-10.el9_6.14.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libstdc++-devel-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libstdc++-devel-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2532640
-    checksum: sha256:b1aaa76271fefa882e7ea97b4b26daabd35ef62b16e58ce794494bcb1c9ad459
+    size: 2521028
+    checksum: sha256:93043b09227d19c8cc0c5c5154a3d57d0ef24ef519f95a7a67d164c51715ed82
     name: libstdc++-devel
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libstemmer-0-18.585svn.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 89172
@@ -6994,6 +7001,13 @@ arches:
     name: libtool
     evr: 2.4.6-46.el9
     sourcerpm: libtool-2.4.6-46.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libtool-ltdl-2.4.6-46.el9.ppc64le.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 41941
+    checksum: sha256:1aeb1dd5ed52720e71481871150b8feed52d0fed307d38fefb636a2065854107
+    name: libtool-ltdl
+    evr: 2.4.6-46.el9
+    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libtracker-sparql-3.1.2-3.el9_1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 363356
@@ -7001,13 +7015,13 @@ arches:
     name: libtracker-sparql
     evr: 3.1.2-3.el9_1
     sourcerpm: tracker-3.1.2-3.el9_1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libubsan-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libubsan-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 206381
-    checksum: sha256:2600776467b51152b8b7fb7e498d2d7564b5a1b3c13eb5268804ef104429c3ba
+    size: 196575
+    checksum: sha256:54024d95e07bdf9929e8ff54b912bc15b85d2db72cc96b9bcd79701aaa625448
     name: libubsan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/l/libuv-1.42.0-2.el9_4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 163459
@@ -7258,6 +7272,13 @@ arches:
     size: 4543241
     checksum: sha256:0776ca7cae38482ded3cd044c39bea92349bb1fdff5fc0977aef9b57fff36c0a
     name: openblas-openmp
+    evr: 0.3.26-2.el9
+    sourcerpm: openblas-0.3.26-2.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/o/openblas-openmp64-0.3.26-2.el9.ppc64le.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 4482450
+    checksum: sha256:6a1c60419440fe3e2694b407086b7389ac044d81ec030bf8196d5828dde4c5fa
+    name: openblas-openmp64
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/o/openblas-serial-0.3.26-2.el9.ppc64le.rpm
@@ -10550,13 +10571,6 @@ arches:
     name: acl
     evr: 2.4.0-0.el9_6.1
     sourcerpm: acl-2.4.0-0.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 856543
-    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
-    name: adobe-source-code-pro-fonts
-    evr: 2.030.1.050-12.el9.1
-    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/a/alternatives-1.24-2.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 44269
@@ -10879,13 +10893,13 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/g/glib-networking-2.68.3-3.el9.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/g/glib-networking-2.68.3-3.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 199111
-    checksum: sha256:1f7344dde3651d1c5302f4d0a50f4b031e7a30f0905396c6efe7fdd040e8c248
+    size: 192107
+    checksum: sha256:f2eb430cc8a9b1ee6e66f4c92f506083a5fc91bb1db280ea6e02089ed522202e
     name: glib-networking
-    evr: 2.68.3-3.el9
-    sourcerpm: glib-networking-2.68.3-3.el9.src.rpm
+    evr: 2.68.3-3.el9_6.1
+    sourcerpm: glib-networking-2.68.3-3.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/g/glib2-2.68.4-16.el9_6.8.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 2883823
@@ -11068,13 +11082,13 @@ arches:
     name: kmod-libs
     evr: 28-10.el9
     sourcerpm: kmod-28-10.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.2.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.3.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 864814
-    checksum: sha256:aa213ea3072badf72a93039593ca642e77b33dbe3c6021cb05b0d618cdad41a2
+    size: 868547
+    checksum: sha256:f5491a8709bbe9a5532d2c6b5f2693a155c90cd64e172c457100143cc1f10a23
     name: krb5-libs
-    evr: 1.21.1-8.el9_6.2
-    sourcerpm: krb5-1.21.1-8.el9_6.2.src.rpm
+    evr: 1.21.1-8.el9_6.3
+    sourcerpm: krb5-1.21.1-8.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/less-590-5.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 182590
@@ -11103,13 +11117,13 @@ arches:
     name: libassuan
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libatomic-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libatomic-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 29806
-    checksum: sha256:599e48d6be7ac1d98cff4b11323d9a5d183d1898dd7e4505c025b4bfca45bb9b
+    size: 20034
+    checksum: sha256:b3fae46c5ca24d87ca6a14125529d61989844309bca29493ba432b213bb9857d
     name: libatomic
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libattr-2.5.1-3.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 21501
@@ -11215,13 +11229,13 @@ arches:
     name: libfido2
     evr: 1.13.0-2.el9
     sourcerpm: libfido2-1.13.0-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgcc-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgcc-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 78032
-    checksum: sha256:8c96e34373c8068f489b07f0e1dec9731b9d600d6125839b2367211c491ec01a
+    size: 66896
+    checksum: sha256:0d25af311bc2683f5d62d50c8356481e5248f1aae0cce35a8848ee421a95adaf
     name: libgcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgcrypt-1.10.0-11.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 607837
@@ -11229,20 +11243,20 @@ arches:
     name: libgcrypt
     evr: 1.10.0-11.el9_6.1
     sourcerpm: libgcrypt-1.10.0-11.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgfortran-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgfortran-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 521865
-    checksum: sha256:e1ecac3c96dc39ca260695c89b8a24833e0276b4deb379f2cea353c42eabbde5
+    size: 511993
+    checksum: sha256:a69a193344d3946a6190b1bb805e84d80912e5b399fb39a8599b2f8d82d7559a
     name: libgfortran
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgomp-11.5.0-5.el9_5.ppc64le.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgomp-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 281190
-    checksum: sha256:5d693c13bc37de1de427976bcc61375d5bbb5880c1ecef9d9db22c300cae8ab3
+    size: 270517
+    checksum: sha256:6189bdc42cb249810ab721fbd67e00e2893e0c46a8f8d6f338d77a4b970c250d
     name: libgomp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libgpg-error-1.42-5.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 234885
@@ -11341,13 +11355,13 @@ arches:
     name: libpwquality
     evr: 1.4.4-8.el9
     sourcerpm: libpwquality-1.4.4-8.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libquadmath-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libquadmath-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 197558
-    checksum: sha256:5c06bd68613724947f45ab256c1891dc53de580f830d1e2e51fbde3d3c4f2219
+    size: 187100
+    checksum: sha256:34186e3686cdc996127e2631cc9660e9e9cdb98f99a02be18ca02d436654c37c
     name: libquadmath
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/librtas-2.0.6-1.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 86335
@@ -11411,13 +11425,13 @@ arches:
     name: libssh-config
     evr: 0.10.4-15.el9_6.1
     sourcerpm: libssh-0.10.4-15.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libstdc++-11.5.0-5.el9_5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libstdc++-11.5.0-6.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 855950
-    checksum: sha256:6b60a9d9525edbe9aa461de42844e2beaa7e3a3152d904a5c62cc5eeb129e3af
+    size: 844041
+    checksum: sha256:c1e957e8a8ef97034576f3adba22f55087037bc25331fc611ef437d058248367
     name: libstdc++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libtasn1-4.16.0-9.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 84469
@@ -11432,13 +11446,6 @@ arches:
     name: libtdb
     evr: 1.4.12-1.el9
     sourcerpm: libtdb-1.4.12-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libtool-ltdl-2.4.6-46.el9.ppc64le.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 41941
-    checksum: sha256:1aeb1dd5ed52720e71481871150b8feed52d0fed307d38fefb636a2065854107
-    name: libtool-ltdl
-    evr: 2.4.6-46.el9
-    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/l/libunistring-0.9.10-15.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 519115
@@ -11971,13 +11978,6 @@ arches:
     name: openblas-devel
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/codeready-builder/os/Packages/o/openblas-openmp64-0.3.26-2.el9.ppc64le.rpm
-    repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
-    size: 4482450
-    checksum: sha256:6a1c60419440fe3e2694b407086b7389ac044d81ec030bf8196d5828dde4c5fa
-    name: openblas-openmp64
-    evr: 0.3.26-2.el9
-    sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/codeready-builder/os/Packages/o/openblas-openmp64_-0.3.26-2.el9.ppc64le.rpm
     repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
     size: 4476910
@@ -12094,6 +12094,13 @@ arches:
     name: adobe-mappings-pdf
     evr: 20180407-10.el9
     sourcerpm: adobe-mappings-pdf-20180407-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 856543
+    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
+    name: adobe-source-code-pro-fonts
+    evr: 2.030.1.050-12.el9.1
+    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/a/adwaita-cursor-theme-40.1.1-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 671139
@@ -12241,13 +12248,13 @@ arches:
     name: copy-jdk-configs
     evr: 4.0-3.el9
     sourcerpm: copy-jdk-configs-4.0-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/cpp-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 8598616
-    checksum: sha256:92f3044d78cb814b129227a00049574f2329707114de205a74903442272876ad
+    size: 8585980
+    checksum: sha256:9399a0dc972a52f821b3115490824fd1636286d9ba6ee9a272c06d41f3705bbc
     name: cpp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/c/criu-3.19-1.3.el9_6.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 536366
@@ -12402,27 +12409,27 @@ arches:
     name: gawk-all-langpacks
     evr: 5.1.0-6.el9
     sourcerpm: gawk-5.1.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 26862907
-    checksum: sha256:02d5e8f44d5cbe3c8b9aabc76b0321d6b501bfb53ff0f5ca87d76339a0a3120d
+    size: 26810759
+    checksum: sha256:8a1cd10098b0fa24fd83cfcf49d0a2cb9db062221841984e8a7e9fcad7f8b839
     name: gcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-c++-11.5.0-5.el9_5.s390x.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-c++-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 10700633
-    checksum: sha256:4151570b0ce73fc9d0b697e6582ec8b9cb08629025b17d680228ace3d8621b15
+    size: 10686129
+    checksum: sha256:afd4ca72c95ed2966092a9f484ba0c1b8ae17b37091a54e132a5f6c0fed4b1c7
     name: gcc-c++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-5.el9_5.s390x.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 40703
-    checksum: sha256:adedfacdef3f3e2990a7b8fe93d706880cb85d8c577bdb559525036a66e885c7
+    size: 31046
+    checksum: sha256:2a760faed9407243b2418dd8d13da47d010d6745d8c217d185dda2a2c62d30a6
     name: gcc-plugin-annobin
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gdk-pixbuf2-2.42.6-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 499942
@@ -12451,27 +12458,27 @@ arches:
     name: ghc-srpm-macros
     evr: 1.5.0-6.el9
     sourcerpm: ghc-srpm-macros-1.5.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.4.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 43418
-    checksum: sha256:e10debed607209e5bcca31641e95e5341aabdd27d2417c7628534dbd7fed1fe9
+    size: 42685
+    checksum: sha256:d5613df561bc01c08512c98d2002ea04e774444c828c7cd1d790e833b9cbe381
     name: ghostscript
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.s390x.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.4.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13100
-    checksum: sha256:97cfb9657fab1cc2ce395c9d6075ab24320cf132c9e48d8f9574a9a4b1d25893
+    size: 11816
+    checksum: sha256:2dd7d49ffef634bcad9e8e9701a8d76c869775dcdfd93d8b2d5c8321d6bd9941
     name: ghostscript-tools-fonts
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.s390x.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.4.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13078
-    checksum: sha256:1aa53e7672144f45aaa6d09d6749dae6dd5f91a60c89e1bba3dbcae2c5b85f1b
+    size: 11789
+    checksum: sha256:e344cda5f61049c6d72c3cc97ade3505674826722fe1daab94d27c03732921d3
     name: ghostscript-tools-printing
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/giflib-5.2.1-9.el9_6.2.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 47896
@@ -12542,20 +12549,20 @@ arches:
     name: gsm
     evr: 1.0.19-6.el9
     sourcerpm: gsm-1.0.19-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 1447350
-    checksum: sha256:b6e464ad8c20a78e71e21278750068ad2b91b45ab6c7ab17f67454448434677d
+    size: 1437688
+    checksum: sha256:1c916e624c2f146c94ead4bb83b729d0e968bbf392bef8226003b9e30075d7f0
     name: gstreamer1
-    evr: 1.22.12-3.el9
-    sourcerpm: gstreamer1-1.22.12-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.1.s390x.rpm
+    evr: 1.22.12-3.el9_6.1
+    sourcerpm: gstreamer1-1.22.12-3.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.3.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2208120
-    checksum: sha256:2e3a6c63df8f9b458d990e2bcd16aaee501499efe5a1e70837529f7c62843ed2
+    size: 2209202
+    checksum: sha256:7db27a346eab78c836a0769948aab934a5717b96006c9d33f3ec0f742e34fad9
     name: gstreamer1-plugins-base
-    evr: 1.22.12-5.el9_6.1
-    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.1.src.rpm
+    evr: 1.22.12-5.el9_6.3
+    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/g/gtk-update-icon-cache-3.24.31-6.el9_6.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 32650
@@ -12626,13 +12633,13 @@ arches:
     name: jbigkit-libs
     evr: 2.1-23.el9
     sourcerpm: jbigkit-2.1-23.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/k/kernel-headers-5.14.0-570.161.1.el9_6.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/k/kernel-headers-5.14.0-570.162.1.el9_6.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3015049
-    checksum: sha256:707fb6c73f86dd2f36023f05fef09c00a0e0dc0107871dea6df9556d164051de
+    size: 2959761
+    checksum: sha256:0cca90dc4d138faa5141d329d3af38878b0b567e2002e3231bf64c983ae799f8
     name: kernel-headers
-    evr: 5.14.0-570.161.1.el9_6
-    sourcerpm: kernel-5.14.0-570.161.1.el9_6.src.rpm
+    evr: 5.14.0-570.162.1.el9_6
+    sourcerpm: kernel-5.14.0-570.162.1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/k/kernel-srpm-macros-1.0-13.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 17792
@@ -12787,13 +12794,13 @@ arches:
     name: libappstream-glib
     evr: 0.7.18-5.el9_4
     sourcerpm: libappstream-glib-0.7.18-5.el9_4.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libasan-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libasan-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 415917
-    checksum: sha256:91d33d57fe341c0e7bb8add0807a548a627c198e48a1ea3165996fb0be0091f3
+    size: 407791
+    checksum: sha256:e3bdc5d2be8f2d7e3ed5338813facc11100650eb700eb36d10e2e906217ec0a8
     name: libasan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libasyncns-0.8-22.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 32750
@@ -12878,13 +12885,13 @@ arches:
     name: libglvnd-glx
     evr: 1:1.3.4-1.el9
     sourcerpm: libglvnd-1.3.4-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.4.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3327313
-    checksum: sha256:f8a65bfb2c3e4b688c82d35be856ff9ac6f861e94dbf88a57a4e6020221ad84f
+    size: 3327440
+    checksum: sha256:01829203ac4b185e611bbb692e1d0bb9df592ea70f9eb9a2e544e37c73d59412
     name: libgs
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libgsf-1.14.47-5.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 256198
@@ -13004,13 +13011,13 @@ arches:
     name: libsoup
     evr: 2.72.0-10.el9_6.14
     sourcerpm: libsoup-2.72.0-10.el9_6.14.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libstdc++-devel-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libstdc++-devel-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2518321
-    checksum: sha256:f078c48270e8744e704b45e166fd080daecf8e86f5273b6f21d63f23d0b64b4f
+    size: 2507068
+    checksum: sha256:a2c65b74e5ca3e25d78d06273252ae35583a7e27cadf06420eef48b89dbd68da
     name: libstdc++-devel
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libstemmer-0-18.585svn.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 81942
@@ -13046,6 +13053,13 @@ arches:
     name: libtool
     evr: 2.4.6-46.el9
     sourcerpm: libtool-2.4.6-46.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libtool-ltdl-2.4.6-46.el9.s390x.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 38223
+    checksum: sha256:eb4af423c05fa567c3886feb8598da24a0c31de2010aa92ea21b871fbb9f8e31
+    name: libtool-ltdl
+    evr: 2.4.6-46.el9
+    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libtracker-sparql-3.1.2-3.el9_1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 323049
@@ -13053,13 +13067,13 @@ arches:
     name: libtracker-sparql
     evr: 3.1.2-3.el9_1
     sourcerpm: tracker-3.1.2-3.el9_1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libubsan-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libubsan-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 182931
-    checksum: sha256:99d963811e5de62be130bfebe8033eedf97b39c0061a62c650ab9fc5177825eb
+    size: 172966
+    checksum: sha256:2cc51421087c87c4211e60f156252db2663128d3f65e8ffcad75d09c439f6a76
     name: libubsan
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/l/libuv-1.42.0-2.el9_4.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 150561
@@ -13310,6 +13324,13 @@ arches:
     size: 3649910
     checksum: sha256:4029d63e2406d0c444790303c12284ce59674e0175a915f681f07587e8e33732
     name: openblas-openmp
+    evr: 0.3.26-2.el9
+    sourcerpm: openblas-0.3.26-2.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/o/openblas-openmp64-0.3.26-2.el9.s390x.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 3588930
+    checksum: sha256:db66489d56d110d855c60a0fbdb36cc4c072137654ec3c13e73340eb90909fd4
+    name: openblas-openmp64
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/o/openblas-serial-0.3.26-2.el9.s390x.rpm
@@ -16602,13 +16623,6 @@ arches:
     name: acl
     evr: 2.4.0-0.el9_6.1
     sourcerpm: acl-2.4.0-0.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 856543
-    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
-    name: adobe-source-code-pro-fonts
-    evr: 2.030.1.050-12.el9.1
-    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/a/alternatives-1.24-2.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 42270
@@ -16924,13 +16938,13 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/g/glib-networking-2.68.3-3.el9.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/g/glib-networking-2.68.3-3.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 192307
-    checksum: sha256:c3840cf75330196706aebf2acd8d74465b837d5e06d406d129493d0430da8b96
+    size: 185836
+    checksum: sha256:be1f0a4dddfdf3725b1801482ce25f2cb80950477d70853d0877c19f32b7ca54
     name: glib-networking
-    evr: 2.68.3-3.el9
-    sourcerpm: glib-networking-2.68.3-3.el9.src.rpm
+    evr: 2.68.3-3.el9_6.1
+    sourcerpm: glib-networking-2.68.3-3.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/g/glib2-2.68.4-16.el9_6.8.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 2718061
@@ -17099,13 +17113,13 @@ arches:
     name: kmod-libs
     evr: 28-10.el9
     sourcerpm: kmod-28-10.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.2.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.3.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 765270
-    checksum: sha256:f67ab824cfffd3a08f0cddfc09e4c3b1d18e56d1b9f4f71d5523641dd23418d4
+    size: 768911
+    checksum: sha256:5cbe427ac9670d1634794365594e2a3af221bc6abc881827a40c6f8dc4ffa163
     name: krb5-libs
-    evr: 1.21.1-8.el9_6.2
-    sourcerpm: krb5-1.21.1-8.el9_6.2.src.rpm
+    evr: 1.21.1-8.el9_6.3
+    sourcerpm: krb5-1.21.1-8.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/less-590-5.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 171249
@@ -17134,13 +17148,13 @@ arches:
     name: libassuan
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libatomic-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libatomic-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 27863
-    checksum: sha256:3e81dacf0b4a4e02baf95e00960776fb0bf148d3fabcba514cd6b3e4749edd0c
+    size: 18395
+    checksum: sha256:b3ac32691e59188a008b39fd15f6eab06ced6f23dd8efb6eb7d533116b3e2c9d
     name: libatomic
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libattr-2.5.1-3.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 20575
@@ -17246,13 +17260,13 @@ arches:
     name: libfido2
     evr: 1.13.0-2.el9
     sourcerpm: libfido2-1.13.0-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgcc-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgcc-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 71563
-    checksum: sha256:b8234dacbc0032cc8e074aed0e9ad8989e9d9a05802832b3e2c004954270536e
+    size: 60425
+    checksum: sha256:68e520a2b7eac81cffaae37b2129f8d62d08a8bde1de66a1b4ff395ffcb336f5
     name: libgcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgcrypt-1.10.0-11.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 463636
@@ -17260,20 +17274,20 @@ arches:
     name: libgcrypt
     evr: 1.10.0-11.el9_6.1
     sourcerpm: libgcrypt-1.10.0-11.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgfortran-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgfortran-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 496923
-    checksum: sha256:21400f42b61fc531b716200b144271d6f8ce93e6011733c1e9a252c6fee6bb56
+    size: 487047
+    checksum: sha256:1b92272991e0b395025288b99bc229b6afe571ee06fdd811371ef108fb9bfb4e
     name: libgfortran
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgomp-11.5.0-5.el9_5.s390x.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgomp-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 265956
-    checksum: sha256:1b87617f48cfe6a6280e2da37d3a6cdd30c8c3874e1a36a4b5d252acf80e113e
+    size: 255375
+    checksum: sha256:a2be8d44225b4d9559ac6cc0d1459f42347f0c1ec244b5cd3186d4357832d0f8
     name: libgomp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libgpg-error-1.42-5.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 224395
@@ -17421,13 +17435,13 @@ arches:
     name: libssh-config
     evr: 0.10.4-15.el9_6.1
     sourcerpm: libssh-0.10.4-15.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libstdc++-11.5.0-5.el9_5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libstdc++-11.5.0-6.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 794076
-    checksum: sha256:ee1c1fd0dfffafafa13fd5c012e65b207970a9b7eaf269b3df916883a15319f8
+    size: 781728
+    checksum: sha256:6a9686c447d17dc0bae3f769a34f253beacbbca251cb3b3b22c6371fef370c35
     name: libstdc++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libtasn1-4.16.0-9.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 78514
@@ -17442,13 +17456,6 @@ arches:
     name: libtdb
     evr: 1.4.12-1.el9
     sourcerpm: libtdb-1.4.12-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libtool-ltdl-2.4.6-46.el9.s390x.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 38223
-    checksum: sha256:eb4af423c05fa567c3886feb8598da24a0c31de2010aa92ea21b871fbb9f8e31
-    name: libtool-ltdl
-    evr: 2.4.6-46.el9
-    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/l/libunistring-0.9.10-15.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 504493
@@ -17981,13 +17988,6 @@ arches:
     name: openblas-devel
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/codeready-builder/os/Packages/o/openblas-openmp64-0.3.26-2.el9.s390x.rpm
-    repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
-    size: 3588930
-    checksum: sha256:db66489d56d110d855c60a0fbdb36cc4c072137654ec3c13e73340eb90909fd4
-    name: openblas-openmp64
-    evr: 0.3.26-2.el9
-    sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/codeready-builder/os/Packages/o/openblas-openmp64_-0.3.26-2.el9.s390x.rpm
     repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
     size: 3578513
@@ -18104,6 +18104,13 @@ arches:
     name: adobe-mappings-pdf
     evr: 20180407-10.el9
     sourcerpm: adobe-mappings-pdf-20180407-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 856543
+    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
+    name: adobe-source-code-pro-fonts
+    evr: 2.030.1.050-12.el9.1
+    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/a/adwaita-cursor-theme-40.1.1-3.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 671139
@@ -18251,13 +18258,13 @@ arches:
     name: copy-jdk-configs
     evr: 4.0-3.el9
     sourcerpm: copy-jdk-configs-4.0-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/cpp-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/cpp-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 11229073
-    checksum: sha256:b5567c690d46d4f5a2cb13be6a4f962dbe8cc7e821b9d3baa09a4f10c59014d9
+    size: 11213256
+    checksum: sha256:ed732b6eb6c33bf59362e49b74a9d5805fe6cd464fef04ba84f769b2bef1f585
     name: cpp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/c/criu-3.19-1.3.el9_6.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 568833
@@ -18405,27 +18412,27 @@ arches:
     name: gawk-all-langpacks
     evr: 5.1.0-6.el9
     sourcerpm: gawk-5.1.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 34006000
-    checksum: sha256:03c99bc1021dbe54dd93120ed6b5249bbb02dbd5da9e0dc5d8c4a21d674fb1fd
+    size: 33964632
+    checksum: sha256:f6e4ca810de06980fe81a51930c4d9911c721e26740995036be417699aa54728
     name: gcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-c++-11.5.0-5.el9_5.x86_64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-c++-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13479598
-    checksum: sha256:b8392274e302d665bc132aee4ed023f8a777d9c446531679ede18150d7867189
+    size: 13469960
+    checksum: sha256:a117c9c93b9f849d5991140712f4aced6000e2ed2bb11809d8624c814b41e18a
     name: gcc-c++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-5.el9_5.x86_64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gcc-plugin-annobin-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 42533
-    checksum: sha256:9af134e5b2e2fae5a0b33253abdad68c0cb854f14e2668853c9b42e00c098a5a
+    size: 32846
+    checksum: sha256:9f26852820297ff65011e8107bc575bc999115f4bc0a9c16a6230e7627a98063
     name: gcc-plugin-annobin
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gdk-pixbuf2-2.42.6-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 502413
@@ -18454,27 +18461,27 @@ arches:
     name: ghc-srpm-macros
     evr: 1.5.0-6.el9
     sourcerpm: ghc-srpm-macros-1.5.0-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-9.54.0-19.el9_6.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 43675
-    checksum: sha256:5329ca79530f7479b52732077426dbee72b5cb26e9e10a0c92337b1172da01e1
+    size: 42929
+    checksum: sha256:72cce458de370d476d83013130fa4523e0f91d7c86f51b75963be39231e0b856
     name: ghostscript
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.x86_64.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-tools-fonts-9.54.0-19.el9_6.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13126
-    checksum: sha256:1b835e74b81b127f7e756eb94e949469b1b5b6e344d6cb9465c430ae281ff3fa
+    size: 11836
+    checksum: sha256:983af43a19a44f8bdd0aebaac8245bc1fce4b9558e4c21488918fdac4df00cd9
     name: ghostscript-tools-fonts
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.x86_64.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/ghostscript-tools-printing-9.54.0-19.el9_6.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 13101
-    checksum: sha256:f9e43694c87fca0cfee72c73478ddb6579dfcb8d98a021c5efa67bfa3775edaa
+    size: 11810
+    checksum: sha256:ed006be62206785083229dac542b5511b363e0b416fd0c989888126bec9284b6
     name: ghostscript-tools-printing
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/giflib-5.2.1-9.el9_6.2.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 47711
@@ -18538,20 +18545,20 @@ arches:
     name: gsm
     evr: 1.0.19-6.el9
     sourcerpm: gsm-1.0.19-6.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gstreamer1-1.22.12-3.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 1522180
-    checksum: sha256:92b9c2a623664f04c683d7c74222d4045dd7a81985abb9953b5d2d2d98666884
+    size: 1511747
+    checksum: sha256:5d7af9fc3d85cce0ed686d37e6fcd4a87f1b8f55930df89bf9202a0d450650ca
     name: gstreamer1
-    evr: 1.22.12-3.el9
-    sourcerpm: gstreamer1-1.22.12-3.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.1.x86_64.rpm
+    evr: 1.22.12-3.el9_6.1
+    sourcerpm: gstreamer1-1.22.12-3.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gstreamer1-plugins-base-1.22.12-5.el9_6.3.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2357391
-    checksum: sha256:0354a8574c672c85517e9d6786e93a042e3a95915ed2348083d36d3a8f616046
+    size: 2358760
+    checksum: sha256:9f43436bb7158b123c5ff40d0ecb9b91394bfabd5f7524fab11c9fe360e63516
     name: gstreamer1-plugins-base
-    evr: 1.22.12-5.el9_6.1
-    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.1.src.rpm
+    evr: 1.22.12-5.el9_6.3
+    sourcerpm: gstreamer1-plugins-base-1.22.12-5.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/g/gtk-update-icon-cache-3.24.31-6.el9_6.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 32571
@@ -18615,13 +18622,13 @@ arches:
     name: jbigkit-libs
     evr: 2.1-23.el9
     sourcerpm: jbigkit-2.1-23.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/k/kernel-headers-5.14.0-570.161.1.el9_6.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/k/kernel-headers-5.14.0-570.162.1.el9_6.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3024421
-    checksum: sha256:0f9950198209f750dc8ae9f89904f89efeedfc3169031a34b6f7f989b0c9ba95
+    size: 2969089
+    checksum: sha256:f2d1e1c6fcfb450672ef9bbfb6a72be4b786174e348147595aa7dcf2dd5af84a
     name: kernel-headers
-    evr: 5.14.0-570.161.1.el9_6
-    sourcerpm: kernel-5.14.0-570.161.1.el9_6.src.rpm
+    evr: 5.14.0-570.162.1.el9_6
+    sourcerpm: kernel-5.14.0-570.162.1.el9_6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-13.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 17792
@@ -18860,13 +18867,13 @@ arches:
     name: libglvnd-glx
     evr: 1:1.3.4-1.el9
     sourcerpm: libglvnd-1.3.4-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libgs-9.54.0-19.el9_6.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 3378629
-    checksum: sha256:89fc181228de8771b884ef14ec2ce79d3a9f57267c054919c31ca073fa319de5
+    size: 3377452
+    checksum: sha256:f27a278fb238675d540c0a1a7a8e37c686ecc61fc05e214918092ec89ad0795d
     name: libgs
-    evr: 9.54.0-19.el9_6
-    sourcerpm: ghostscript-9.54.0-19.el9_6.src.rpm
+    evr: 9.54.0-19.el9_6.4
+    sourcerpm: ghostscript-9.54.0-19.el9_6.4.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libgsf-1.14.47-5.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 260747
@@ -18986,13 +18993,13 @@ arches:
     name: libsoup
     evr: 2.72.0-10.el9_6.14
     sourcerpm: libsoup-2.72.0-10.el9_6.14.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libstdc++-devel-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libstdc++-devel-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 2531717
-    checksum: sha256:84695eeeb1daa8ff74baf7efd9fc57fb136bec7e8a2ca56c105be6d83ec22d07
+    size: 2520113
+    checksum: sha256:45c32e5ea564dd309633a0a960e928621ccda07419212bacc080d2ae462079c6
     name: libstdc++-devel
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libstemmer-0-18.585svn.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 87356
@@ -19026,6 +19033,13 @@ arches:
     size: 598907
     checksum: sha256:29e3e75c1037c5335fd6f9f4029e2dcdcd27d8870fd72b18bd7c16bf51a0db8c
     name: libtool
+    evr: 2.4.6-46.el9
+    sourcerpm: libtool-2.4.6-46.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libtool-ltdl-2.4.6-46.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 38043
+    checksum: sha256:44f7303229bdb4c2975f9829e3dd13dc7984e2cb53ef0f85baf894b39f605c38
+    name: libtool-ltdl
     evr: 2.4.6-46.el9
     sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/l/libtracker-sparql-3.1.2-3.el9_1.x86_64.rpm
@@ -19285,6 +19299,13 @@ arches:
     size: 5180333
     checksum: sha256:357c33b876bc5d0c14342592fbf23e2cc34a43b27d158d13ac0ab658608b5399
     name: openblas-openmp
+    evr: 0.3.26-2.el9
+    sourcerpm: openblas-0.3.26-2.el9.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/o/openblas-openmp64-0.3.26-2.el9.x86_64.rpm
+    repoid: rhel-9-for-x86_64-appstream-eus-rpms
+    size: 5062343
+    checksum: sha256:6bf2f5658c077d2012c488c891f41a98545b701246a23a98f66b1337190fe3a4
+    name: openblas-openmp64
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/o/openblas-serial-0.3.26-2.el9.x86_64.rpm
@@ -22577,13 +22598,6 @@ arches:
     name: acl
     evr: 2.4.0-0.el9_6.1
     sourcerpm: acl-2.4.0-0.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/a/adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.noarch.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 856543
-    checksum: sha256:cfb5e8fddaed92b1b22c957183d0ea626a4468f42a46dae4e68a795cb8c20393
-    name: adobe-source-code-pro-fonts
-    evr: 2.030.1.050-12.el9.1
-    sourcerpm: adobe-source-code-pro-fonts-2.030.1.050-12.el9.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/a/alternatives-1.24-2.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 42874
@@ -22906,13 +22920,13 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/g/glib-networking-2.68.3-3.el9.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/g/glib-networking-2.68.3-3.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 194155
-    checksum: sha256:ea51df291db08b66ab8ef6fc4b1d6675f3c39879b91794106603747a06b01683
+    size: 187222
+    checksum: sha256:f1a40c8b7e5e5e77837bdfd8679b04a7a38ec7678f1770ea841c3f99238efbf9
     name: glib-networking
-    evr: 2.68.3-3.el9
-    sourcerpm: glib-networking-2.68.3-3.el9.src.rpm
+    evr: 2.68.3-3.el9_6.1
+    sourcerpm: glib-networking-2.68.3-3.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/g/glib2-2.68.4-16.el9_6.8.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 2768711
@@ -23095,13 +23109,13 @@ arches:
     name: kmod-libs
     evr: 28-10.el9
     sourcerpm: kmod-28-10.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.2.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/k/krb5-libs-1.21.1-8.el9_6.3.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 782693
-    checksum: sha256:94ae9f96520c0db88e1efe4c3f65a30e31be3e52be939417ee0ef124bc9bf482
+    size: 786133
+    checksum: sha256:fbe8f575265af7544a9f82c0b6fb3220415fcf6f0eb49e636e86566b7829fc0d
     name: krb5-libs
-    evr: 1.21.1-8.el9_6.2
-    sourcerpm: krb5-1.21.1-8.el9_6.2.src.rpm
+    evr: 1.21.1-8.el9_6.3
+    sourcerpm: krb5-1.21.1-8.el9_6.3.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/less-590-5.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 170758
@@ -23235,13 +23249,13 @@ arches:
     name: libfido2
     evr: 1.13.0-2.el9
     sourcerpm: libfido2-1.13.0-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgcc-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgcc-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 89621
-    checksum: sha256:6f7bc4ed734b01d36f9dba66f34f610f2f39e5280588814a666b4d4be2dd8807
+    size: 78497
+    checksum: sha256:4be5371bdb5db30cb927cdf79575e416c736741a968eb19ff56ae70219b87749
     name: libgcc
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgcrypt-1.10.0-11.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 517430
@@ -23249,20 +23263,20 @@ arches:
     name: libgcrypt
     evr: 1.10.0-11.el9_6.1
     sourcerpm: libgcrypt-1.10.0-11.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgfortran-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgfortran-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 818185
-    checksum: sha256:7b4ef8a9ad02797516ebca483269e16ffdbde57ba20f2be8a6b5ee021b583b4f
+    size: 808248
+    checksum: sha256:01b2b78867a00c10c4aa4b41ff07e0402591f07b2d702ec8100a2a57bc9442d4
     name: libgfortran
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgomp-11.5.0-5.el9_5.x86_64.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgomp-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 269396
-    checksum: sha256:da7af36960df4b59178f4d7c42353d48c53fbe231e7e62d734a4319748f897a9
+    size: 258632
+    checksum: sha256:b468c5692d1b27f598dc49c435e6a6fab7bc8b52dec52c5f54c14ae3a4a5113d
     name: libgomp
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libgpg-error-1.42-5.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 225603
@@ -23368,13 +23382,13 @@ arches:
     name: libpwquality
     evr: 1.4.4-8.el9
     sourcerpm: libpwquality-1.4.4-8.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libquadmath-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libquadmath-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 194216
-    checksum: sha256:fcd168978b08c0ca4089c126c028daf7ec03b5bf423c2893d0a736c04e3ded05
+    size: 183771
+    checksum: sha256:c7878bc8f25e0744f3e85fbf2292326086c73cd38640f48d6d9af672859e2fea
     name: libquadmath
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libseccomp-2.5.2-2.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 76200
@@ -23431,13 +23445,13 @@ arches:
     name: libssh-config
     evr: 0.10.4-15.el9_6.1
     sourcerpm: libssh-0.10.4-15.el9_6.1.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libstdc++-11.5.0-5.el9_5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libstdc++-11.5.0-6.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 759582
-    checksum: sha256:bd344d5654cc4385fc5480249a873a418bcdee6ba8a257012edc3bc255c63ab0
+    size: 744552
+    checksum: sha256:95f4857ddfb6b192f88ba2b421794620f603f4c8e55ae9a60e095664439867ce
     name: libstdc++
-    evr: 11.5.0-5.el9_5
-    sourcerpm: gcc-11.5.0-5.el9_5.src.rpm
+    evr: 11.5.0-6.el9_6.1
+    sourcerpm: gcc-11.5.0-6.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libtasn1-4.16.0-9.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 78596
@@ -23452,13 +23466,6 @@ arches:
     name: libtdb
     evr: 1.4.12-1.el9
     sourcerpm: libtdb-1.4.12-1.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libtool-ltdl-2.4.6-46.el9.x86_64.rpm
-    repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 38043
-    checksum: sha256:44f7303229bdb4c2975f9829e3dd13dc7984e2cb53ef0f85baf894b39f605c38
-    name: libtool-ltdl
-    evr: 2.4.6-46.el9
-    sourcerpm: libtool-2.4.6-46.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/l/libunistring-0.9.10-15.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 510558
@@ -23989,13 +23996,6 @@ arches:
     size: 90130
     checksum: sha256:f0a2f08be449ae0ed07401080ee7580ecfb26799c9d82effdb2601e44eef5622
     name: openblas-devel
-    evr: 0.3.26-2.el9
-    sourcerpm: openblas-0.3.26-2.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/codeready-builder/os/Packages/o/openblas-openmp64-0.3.26-2.el9.x86_64.rpm
-    repoid: codeready-builder-for-rhel-9-x86_64-eus-rpms
-    size: 5062343
-    checksum: sha256:6bf2f5658c077d2012c488c891f41a98545b701246a23a98f66b1337190fe3a4
-    name: openblas-openmp64
     evr: 0.3.26-2.el9
     sourcerpm: openblas-0.3.26-2.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/codeready-builder/os/Packages/o/openblas-openmp64_-0.3.26-2.el9.x86_64.rpm
