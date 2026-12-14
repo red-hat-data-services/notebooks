@@ -57,8 +57,10 @@ defaults:
           query: >-
             "URL[URL Field]" in ("https://github.com/red-hat-data-services/notebooks",
             "https://github.com/red-hat-data-services/notebooks/")
-            AND "Update Stream" ~ "\"rhoai-3.5\""
-            AND statusCategory != Done ORDER BY updated DESC
+            AND statusCategory != Done
+            AND ((issuetype = Vulnerability AND "Update Stream" ~ "\"rhoai-3.5\"")
+            OR (issuetype != Vulnerability AND summary ~ "rhoai-3.5"))
+            ORDER BY updated DESC
     # Jira users who may start agents from an RHAI issue, by Jira account
     # ID (the last part of the user's Jira profile URL), each with the
     # person's GitHub handle. Everyone else is ignored. Ask for the code
