@@ -133,7 +133,7 @@ def main():
             ######################################################
             # mongocli-builder (build stage only, not published) #
             ######################################################
-            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.10-1794208260 AS mongocli-builder
+            FROM registry.access.redhat.com/ubi9/go-toolset:1.27.4-1797222830@sha256:c789b3c990cffaea55fed05bbcbb878d678d59cb3cb0c2e679c7e39430add291 AS mongocli-builder
 
             ARG MONGOCLI_VERSION=2.0.4
 
@@ -150,7 +150,7 @@ def main():
             ######################################################
             # mongocli-builder (build stage only, not published) #
             ######################################################
-            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.10-1794208260 AS mongocli-builder
+            FROM registry.access.redhat.com/ubi9/go-toolset:1.27.4-1797222830@sha256:c789b3c990cffaea55fed05bbcbb878d678d59cb3cb0c2e679c7e39430add291 AS mongocli-builder
 
             ARG MONGOCLI_VERSION=2.0.4
 
