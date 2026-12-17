@@ -609,9 +609,11 @@ _KUBEFLOW_PYPROJECTS = (
 )
 _KUBEFLOW_IMAGESTREAMS = (
     "jupyter-universal-notebook-imagestream.yaml",
-    "jupyter-universal-gpu-notebook-imagestream.yaml",
     "code-server-minimal-notebook-imagestream.yaml",
 )
+# RHAI-153702: the universal CUDA workbench is onboarded for ODH only; RHOAI
+# ships it from 3.7 GA, so rhoai has no jupyter-universal-gpu-notebook ImageStream.
+_KUBEFLOW_IMAGESTREAMS_ODH_ONLY = ("jupyter-universal-gpu-notebook-imagestream.yaml",)
 
 
 def test_core_workbench_pyprojects_pin_kubeflow_sdk() -> None:
@@ -625,7 +627,10 @@ def test_core_workbench_pyprojects_pin_kubeflow_sdk() -> None:
 def test_core_workbench_imagestreams_list_kubeflow_sdk(variant: str) -> None:
     """RHAI-150499: dashboard metadata on the recommended tag names the pinned SDK."""
     base = PROJECT_ROOT / "manifests" / variant / "base"
-    for filename in _KUBEFLOW_IMAGESTREAMS:
+    filenames = _KUBEFLOW_IMAGESTREAMS
+    if variant == "odh":
+        filenames += _KUBEFLOW_IMAGESTREAMS_ODH_ONLY
+    for filename in filenames:
         document = yaml.safe_load((base / filename).read_text())
         recommended = [
             tag
@@ -995,6 +1000,10 @@ def _skip_unimplemented_manifests(
     """Skip image dirs with no manifest in the selected product tree.
 
     Baseline workbench/runtime images ship on ODH only; RHOAI has no imagestream manifests for them.
+    The universal CUDA workbench is additionally ODH-only until its RHOAI onboarding
+    (RHAI-137905) lands in 3.7 GA — 3.7 EA shipped without it (RHAI-153702), so rhoai
+    has no jupyter-universal-gpu-notebook ImageStream and the directory resolves to
+    a manifest that does not exist in the rhoai tree.
     """
     if manifests_directory == manifests.MANIFESTS_RHOAI_DIR:
         rel_parts = directory.relative_to(PROJECT_ROOT).parts
@@ -1004,6 +1013,13 @@ def _skip_unimplemented_manifests(
                 if call_skip:
                     pytest.skip(f"Baseline manifests are ODH-only (no RHOAI manifest for {directory.parts})")
                 return True
+        universal_prefix = ("jupyter", "universal")
+        if rel_parts[: len(universal_prefix)] == universal_prefix and len(rel_parts) == len(universal_prefix) + 1:
+            if call_skip:
+                pytest.skip(
+                    f"Universal CUDA manifests are ODH-only in 3.7 EA (no RHOAI gpu manifest for {directory.parts})"
+                )
+            return True
     return False
 
 
