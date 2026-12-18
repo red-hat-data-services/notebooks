@@ -19,7 +19,6 @@ jobs:
           - rhoai-2.25
           - rhoai-3.5
           - rhoai-3.6
-          - rhoai-3.7
     steps:
       - name: Dispatch configured release poll
         env:
