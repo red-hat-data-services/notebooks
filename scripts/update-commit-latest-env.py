@@ -125,6 +125,18 @@ def _is_rstudio_entry(variable: str, image_url: str) -> bool:
     return "rstudio" in token
 
 
+def _is_rhoai_unshipped_entry(variable: str) -> bool:
+    """Workbench entries ODH ships but RHOAI does not (yet).
+
+    RHAI-153702: the universal CUDA workbench is not onboarded for RHOAI in 3.7
+    EA — quay.io/rhoai has no repository for it, so inspecting the rhoai tag
+    fails and would abort the whole commit-latest.env refresh. Drop this once
+    the RHOAI onboarding (RHAI-137905) lands and the rhoai manifests regain
+    their universal-cuda entries.
+    """
+    return variable.startswith("odh-workbench-jupyter-universal-cuda-")
+
+
 def _odh_image_base_from_variable(variable: str) -> str:
     image_name = variable.removesuffix("-n")
     return f"quay.io/opendatahub/{image_name}"
@@ -533,6 +545,9 @@ async def collect_rhoai_entries(
     async def process_one(variable: str, odh_url: str) -> tuple[str, str] | _SKIP | None:
         if _is_rstudio_entry(variable, odh_url):
             log.info("RHOAI: skipping RStudio workbench entry", variable=variable)
+            return _SKIP
+        if _is_rhoai_unshipped_entry(variable):
+            log.info("RHOAI: skipping workbench entry not shipped in RHOAI", variable=variable)
             return _SKIP
 
         image_url = f"{rhoai_image_base(variable, odh_url)}:{rhoai_tag}"
