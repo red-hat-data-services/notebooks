@@ -9,7 +9,7 @@ ARG BASE_IMAGE
 # mongocli-builder (build stage only, not published) #
 # Source: shared git submodule; Go modules from Cachi2 #
 ######################################################
-FROM registry.access.redhat.com/ubi9/go-toolset:1.26.7-1789040808@sha256:685ccca486cc2c82b0818d835abecb1aed7a396e76ba416cfc47c28067f5d365 AS mongocli-builder
+FROM registry.access.redhat.com/ubi9/go-toolset:1.27.5-1797545153@sha256:52315e9945ed5fb419d5f6325303373c4141277634a2791082fe4af52b437293 AS mongocli-builder
 
 USER 0
 
@@ -161,6 +161,12 @@ if dnf -q repoquery --available pandoc 2>/dev/null | grep -q .; then
 fi
 bash /utils/dnf-helper.sh install "${PKGS[@]}"
 EOF
+
+# Explicit post-quantum crypto policy (RHAI-22559). Required in the runtime
+# stage by RHOAI onboarding validation even though the base image already
+# ships the DEFAULT:PQ profile; --no-reload skips the live reload, which is
+# meaningless during a container build.
+RUN update-crypto-policies --set DEFAULT:PQ --no-reload
 
 COPY --from=mongocli-builder /tmp/mongocli /opt/app-root/bin/
 
