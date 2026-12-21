@@ -343,3 +343,28 @@ def test_collect_released_entries_inspects_only_3_6_and_3_7(tmp_path: Path, monk
         f"registry.redhat.io/rhoai/{_REPO}@{_DIGEST}",
         f"quay.io/rhoai/{_REPO}@{_DIGEST}",
     ]
+
+
+def test_collect_rhoai_entries_skips_workbenches_not_shipped_in_rhoai(monkeypatch: MonkeyPatch) -> None:
+    """RHAI-153702: universal CUDA has no quay.io/rhoai repo in 3.7 EA; it must be
+    skipped (not inspected, not emitted) instead of aborting the whole refresh."""
+    workbench_images = [
+        ("odh-workbench-jupyter-universal-cpu-py312-ubi9-n", "dummy"),
+        ("odh-workbench-jupyter-universal-cuda-py312-ubi9-n", "dummy"),
+    ]
+    inspected: list[str] = []
+
+    async def inspect(
+        image_url: str, semaphore: asyncio.Semaphore, *, log_failure: bool = True
+    ) -> tuple[str, dict | None]:
+        del semaphore, log_failure
+        await asyncio.sleep(0)
+        inspected.append(image_url)
+        return image_url, {"config": {"Labels": {"vcs-ref": "abcdef1234567890"}}}
+
+    monkeypatch.setattr(update_env, "skopeo_inspect_config", inspect)
+
+    entries = asyncio.run(update_env.collect_rhoai_entries(workbench_images, "rhoai-3.7", asyncio.Semaphore(1)))
+
+    assert entries == [("odh-workbench-jupyter-universal-cpu-py312-ubi9-commit-n", "abcdef1")]
+    assert inspected == ["quay.io/rhoai/odh-workbench-jupyter-universal-cpu-py312-rhel9:rhoai-3.7"]
