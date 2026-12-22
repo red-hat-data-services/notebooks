@@ -14,7 +14,7 @@
 #########################
 ARG BASE_IMAGE
 ARG CHECODE_IMAGE
-ARG NODEJS_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:9.8-1789637969@sha256:130884e8be8170676be0c660fb63333ad68b496455cc075e1cb7b3fa596681a6
+ARG NODEJS_IMAGE=registry.access.redhat.com/ubi9/nodejs-22:9.9@sha256:91a981b3e06080cd8affe1d1d976e2748b61a221c47849955fbb5723824d7c3c
 
 ##########################################################
 # Stage 1: Prepare che-code binaries
