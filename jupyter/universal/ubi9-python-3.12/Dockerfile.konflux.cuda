@@ -144,6 +144,7 @@ WORKDIR /opt/app-root/bin
 
 USER 0
 
+RUN update-crypto-policies --set DEFAULT:PQ --no-reload
 
 # Bust layer cache when prefetched RPM set changes
 COPY prefetch-input/odh/rpms.lock.yaml /dev/null
