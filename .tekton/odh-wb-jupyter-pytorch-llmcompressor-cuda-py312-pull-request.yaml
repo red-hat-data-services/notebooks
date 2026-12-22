@@ -4,8 +4,8 @@ kind: PipelineRun
 metadata:
   name: odh-wb-jupyter-pytorch-llmc-27eece71-on-pull-request-{{pull_request_number}}
   labels:
-    appstudio.openshift.io/application: rhoai-v3-7-ea-1
-    appstudio.openshift.io/component: odh-wb-jupyter-pytorch-llmcompressor-cuda-py312-v3-7-ea-1
+    appstudio.openshift.io/application: rhoai-v3-7
+    appstudio.openshift.io/component: odh-wb-jupyter-pytorch-llmcompressor-cuda-py312-v3-7
     pipelines.appstudio.openshift.io/type: build
   namespace: rhoai-tenant
   annotations:
@@ -47,7 +47,7 @@ spec:
   - name: output-image
     value: quay.io/rhoai/odh-workbench-jupyter-pytorch-llmcompressor-cuda-py312-rhel9:on-pr-{{pull_request_number}}
   - name: rhoai-version
-    value: "3.7.0-ea.1"
+    value: "3.7.0"
   - name: dockerfile
     value: jupyter/pytorch+llmcompressor/ubi9-python-3.12/Dockerfile.konflux.cuda
   - name: build-args-file
@@ -108,7 +108,7 @@ spec:
           cpu: "500m"
           memory: "1Gi"
   taskRunTemplate:
-    serviceAccountName: build-pipeline-odh-wb-jupyter-pytorch-llmcompressor-cuda-py312-v3-7-ea-1
+    serviceAccountName: build-pipeline-odh-wb-jupyter-pytorch-llmcompressor-cuda-py312-v3-7
   workspaces:
   - name: git-auth
     secret:

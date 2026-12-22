@@ -25,8 +25,8 @@ metadata:
         )
       )
   labels:
-    appstudio.openshift.io/application: rhoai-v3-7-ea-1
-    appstudio.openshift.io/component: odh-workbench-codeserver-minimal-cpu-py312-v3-7-ea-1
+    appstudio.openshift.io/application: rhoai-v3-7
+    appstudio.openshift.io/component: odh-workbench-codeserver-minimal-cpu-py312-v3-7
     pipelines.appstudio.openshift.io/type: build
   name: odh-workbench-codeserver-minimal-cpu-py312-on-pull-request-{{pull_request_number}}
   namespace: rhoai-tenant
@@ -68,7 +68,7 @@ spec:
   - name: rhel-subscription-activation-key
     value: "rhel-subscription-activation-key-rhoai-devops-for-notebooks-rhel9-6"
   - name: rhoai-version
-    value: "3.7.0-ea.1"
+    value: "3.7.0"
   - name: prefetch-input
     value:
     - path: codeserver-minimal/ubi9-python-3.12/prefetch-input/rhds
@@ -228,7 +228,7 @@ spec:
     - name: pathInRepo
       value: pipelines/multi-arch-container-build.yaml
   taskRunTemplate:
-    serviceAccountName: build-pipeline-odh-workbench-codeserver-minimal-cpu-py312-v3-7-ea-1
+    serviceAccountName: build-pipeline-odh-workbench-codeserver-minimal-cpu-py312-v3-7
   workspaces:
   - name: git-auth
     secret:
