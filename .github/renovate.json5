@@ -188,6 +188,21 @@
       enabled: true,
     },
     {
+      // Keep the pinned UBI Python 3.12 CPU base current on the RHOAI 2.25
+      // release branch. This permits digest-only refreshes when Red Hat moves
+      // the registry's latest manifest without requiring a version-tag bump.
+      description: "Allow UBI Python 3.12 digest refreshes on rhoai-2.25",
+      matchRepositories: ["red-hat-data-services/notebooks"],
+      matchBaseBranches: ["rhoai-2.25"],
+      matchManagers: ["custom.regex"],
+      matchDatasources: ["docker"],
+      matchPackageNames: ["registry.access.redhat.com/ubi9/python-312"],
+      matchUpdateTypes: ["digest"],
+      enabled: true,
+      pinDigests: true,
+      groupName: "RHOAI 2.25 UBI Python 3.12 base",
+    },
+    {
       description: "Group GitHub Actions digest updates into a single PR",
       matchManagers: ["github-actions"],
       groupName: "github-actions",
