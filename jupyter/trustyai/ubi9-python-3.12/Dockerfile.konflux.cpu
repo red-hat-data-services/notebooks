@@ -173,7 +173,10 @@ USER 1001:0
 # pip cache (offline) before installing the image's Python packages.
 # UV_VERSION is derived from this image's requirements by scripts/dockerfile_fragments.py.
 # requirements.cpu.txt pins the same uv version for all supported platforms.
-ARG UV_VERSION=0.13.7
+### BEGIN UV version
+ARG UV_VERSION=0.13.17
+
+### END UV version
 RUN python3 -m pip install --no-cache-dir --no-index \
     --find-links /cachi2/output/deps/pip \
     "uv==${UV_VERSION}"
