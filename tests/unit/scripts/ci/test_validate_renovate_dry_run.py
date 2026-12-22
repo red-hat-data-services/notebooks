@@ -13,8 +13,8 @@ MAIN_FIXTURE = """
 """
 
 RHOAI_FIXTURE = """
-{"branchesInformation":[{"prTitle":"[rhoai-3.4] Update github-actions (major)"}]}
-{"prTitle":"[rhoai-3.4] Update Konflux references"}
+{"branchesInformation":[{"prTitle":"[rhoai-3.5] Update github-actions (major)"}]}
+{"prTitle":"[rhoai-3.5] Update Konflux references"}
 """
 
 TEST_ENV = {"RENOVATE_TOKEN": "test-token"}
@@ -30,9 +30,9 @@ def test_extract_pr_titles_from_fixture_logs() -> None:
     ], f"Expected unprefixed main PR titles, got: {main_titles}"
     rhoai_titles = dry_run.extract_pr_titles(rhoai_records)
     assert rhoai_titles == [
-        "[rhoai-3.4] Update github-actions (major)",
-        "[rhoai-3.4] Update Konflux references",
-    ], f"Expected prefixed rhoai-3.4 PR titles, got: {rhoai_titles}"
+        "[rhoai-3.5] Update github-actions (major)",
+        "[rhoai-3.5] Update Konflux references",
+    ], f"Expected prefixed rhoai-3.5 PR titles, got: {rhoai_titles}"
 
 
 def test_validate_scenario_titles_main_unprefixed() -> None:
@@ -46,7 +46,7 @@ def test_validate_scenario_titles_rhoai_prefixed() -> None:
     scenario = dry_run.SCENARIOS[1]
     titles = dry_run.extract_pr_titles(dry_run.parse_json_log_lines(RHOAI_FIXTURE))
     errors = dry_run.validate_scenario_titles(scenario, titles)
-    assert errors == [], f"Expected rhoai-3.4 scenario to pass with prefixed titles, got: {errors}"
+    assert errors == [], f"Expected rhoai-3.5 scenario to pass with prefixed titles, got: {errors}"
 
 
 def test_validate_scenario_titles_detects_missing_prefix() -> None:
