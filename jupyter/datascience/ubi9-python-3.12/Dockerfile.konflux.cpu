@@ -65,7 +65,7 @@ EOF
 # Solution: --best --skip-broken does not work either, so use --nobest
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+dnf -y upgrade --disablerepo='*eus*' --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
 dnf clean all -y
 EOF
 
@@ -84,7 +84,7 @@ else
     PACKAGES=(perl mesa-libGL 'skopeo >= 2:1.22.2-8.el9_8' 'poppler >= 21.01.0-24.el9_8.1')
 fi
 echo "Installing: ${PACKAGES[*]}"
-dnf install -y "${PACKAGES[@]}"
+dnf --disablerepo='*eus*' install -y "${PACKAGES[@]}"
 dnf clean all && rm -rf /var/cache/yum
 rm -f /etc/yum.repos.d/ubi9-security-tools.repo
 EOF
@@ -204,7 +204,7 @@ USER root
 # Install useful OS packages
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf install -y jq unixODBC unixODBC-devel postgresql git-lfs libsndfile libxcrypt-compat
+dnf --disablerepo='*eus*' install -y jq unixODBC unixODBC-devel postgresql git-lfs libsndfile libxcrypt-compat
 dnf clean all && rm -rf /var/cache/yum
 EOF
 
@@ -223,7 +223,7 @@ if [ "${TARGETARCH}" = "ppc64le" ] || [ "$TARGETARCH" = "s390x" ]; then
     # required to compile scikit-learn
     gcc-gfortran
   )
-  dnf install -y "${packages[@]}"
+  dnf --disablerepo='*eus*' install -y "${packages[@]}"
   dnf clean all && rm -rf /var/cache/yum
 fi
 EOF
