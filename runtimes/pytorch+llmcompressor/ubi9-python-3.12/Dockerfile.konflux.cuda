@@ -28,6 +28,13 @@ RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 if command -v subscription-manager &> /dev/null; then
   subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
+  # RHEL 9.9 Konflux entitlements enable *-eus-* repos whose CDN paths 404
+  # (…/eus/rhel9/9/…/repomd.xml). Disable them so later dnf calls use
+  # non-EUS BaseOS/AppStream. Texlive installs pin --releasever when needed.
+  while read -r repo_id; do
+    [[ -n "${repo_id}" ]] || continue
+    subscription-manager repos --disable="${repo_id}" || true
+  done < <(subscription-manager repos --list-enabled 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
 fi
 EOF
 
@@ -36,7 +43,7 @@ EOF
 # Solution: --best --skip-broken does not work either, so use --nobest
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+dnf -y upgrade --disablerepo='*eus*' --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
 dnf clean all -y
 EOF
 
