@@ -52,10 +52,10 @@ SCENARIOS = (
         require_prefix=None,
     ),
     DryRunScenario(
-        name="rhds-rhoai-3.4",
+        name="rhds-rhoai-3.5",
         repository="red-hat-data-services/notebooks",
-        base_branch="rhoai-3.4",
-        require_prefix="[rhoai-3.4]",
+        base_branch="rhoai-3.5",
+        require_prefix="[rhoai-3.5]",
     ),
 )
 
