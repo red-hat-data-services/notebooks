@@ -50,7 +50,11 @@ EOF
 # Solution: --best --skip-broken does not work either, so use --nobest
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+_dnf_repo_args=()
+if [[ -n "{PDF_RHEL_RELEASEVER:-}" ]]; then
+  _dnf_repo_args+=(--disablerepo='*eus*')
+fi
+dnf "{_dnf_repo_args[@]}" -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
 dnf clean all -y
 EOF
 

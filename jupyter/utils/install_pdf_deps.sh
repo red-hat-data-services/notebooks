@@ -50,7 +50,14 @@ gmp
 libffi
 )
 
-if ! dnf install -y "${PACKAGES[@]}"; then
+# RHOAI 2.25 CPU builds set PDF_RHEL_RELEASEVER=9.6 because their
+# subscribed EUS repositories resolve the rolling /eus/rhel9/9 path incorrectly.
+# Leave other image families on their normal repository configuration.
+_dnf_release_args=()
+if [[ -n "${PDF_RHEL_RELEASEVER:-}" ]]; then
+    _dnf_release_args+=(--releasever="${PDF_RHEL_RELEASEVER}")
+fi
+if ! dnf "${_dnf_release_args[@]}" install -y "${PACKAGES[@]}"; then
     echo "ERROR: Failed to install texlive/pandoc runtime RPMs." >&2
     echo "AppStream texlive packages require a subscribed RHEL/UBI build or c9s AppStream." >&2
     echo "Unsubscribed UBI-only template builds are tracked in" >&2

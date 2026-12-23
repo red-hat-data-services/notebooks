@@ -7,6 +7,7 @@ ARG BASE_IMAGE
 # cpu-base         #
 ####################
 FROM ${BASE_IMAGE} AS cpu-base
+ENV PDF_RHEL_RELEASEVER=9.6
 ### BEGIN RHAIENG-2189: this is AIPCC migration phase 1.5
 ENV PIP_INDEX_URL=https://pypi.org/simple
 # UV_INDEX_URL is deprecated in favor of UV_DEFAULT_INDEX
@@ -34,7 +35,11 @@ EOF
 # Solution: --best --skip-broken does not work either, so use --nobest
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+_dnf_repo_args=()
+if [[ -n "{PDF_RHEL_RELEASEVER:-}" ]]; then
+  _dnf_repo_args+=(--disablerepo='*eus*')
+fi
+dnf "{_dnf_repo_args[@]}" -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
 dnf clean all -y
 EOF
 
@@ -49,7 +54,7 @@ PACKAGES=(perl mesa-libGL 'skopeo >= 2:1.22.2-8.el9_8' 'poppler >= 21.01.0-24.el
 if [ "$ARCH" = "s390x" ] || [ "$ARCH" = "ppc64le" ]; then
     PACKAGES+=(gcc gcc-c++ make openssl-devel autoconf automake libtool cmake)
 fi
-dnf install -y "${PACKAGES[@]}"
+dnf --disablerepo='*eus*' install -y "${PACKAGES[@]}"
 dnf clean all
 rm -rf /var/cache/yum
 rm -f /etc/yum.repos.d/ubi9-security-tools.repo
