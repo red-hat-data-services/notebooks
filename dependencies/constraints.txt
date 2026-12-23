@@ -32,3 +32,8 @@ setuptools>=83.0.0
 kfp>=2.17.0
 
 # --- General floors ---
+
+# Prevent sklearn 1.10.0 regression: skl2onnx 1.20.0 imports PassiveAggressiveClassifier
+# from sklearn.linear_model, which sklearn 1.10.0 removed. The base resolves 1.9.1;
+# the lockfile refresh bumped it to 1.10.0 as a transitive side-effect, breaking image tests.
+scikit-learn<1.10.0

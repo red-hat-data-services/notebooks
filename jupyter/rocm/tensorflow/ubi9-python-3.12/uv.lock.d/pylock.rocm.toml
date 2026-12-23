@@ -1561,9 +1561,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm
 
 [[packages]]
 name = "scikit-learn"
-version = "1.10.0"
+version = "1.9.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/scikit_learn-1.10.0-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-13T15:57:13Z, size = 9435635, hashes = { sha256 = "50285ed82a15a0eaf10e2ce106a097460018deb2bd0830094d2bb7092f9715a1" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/scikit_learn-1.9.1-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-10-08T18:41:16Z, size = 9037822, hashes = { sha256 = "3583955297edc5c1efae4045cc67978545badac82d89fb9ffc6abd1464918a34" } }]
 
 [[packages]]
 name = "scipy"
