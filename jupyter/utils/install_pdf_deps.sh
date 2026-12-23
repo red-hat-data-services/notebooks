@@ -50,7 +50,13 @@ gmp
 libffi
 )
 
-if ! dnf install -y "${PACKAGES[@]}"; then
+# Prefer the regular CodeReady Builder repository. The subscribed EUS
+# CodeReady endpoints are unavailable for some supported architectures.
+if command -v subscription-manager &> /dev/null; then
+    subscription-manager repos --enable="codeready-builder-for-rhel-9-${_arch}-rpms" || true
+fi
+
+if ! dnf --disablerepo='*eus*' install -y "${PACKAGES[@]}"; then
     echo "ERROR: Failed to install texlive/pandoc runtime RPMs." >&2
     echo "AppStream texlive packages require a subscribed RHEL/UBI build or c9s AppStream." >&2
     echo "Unsubscribed UBI-only template builds are tracked in" >&2
