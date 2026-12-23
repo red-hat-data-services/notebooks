@@ -18,20 +18,20 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.73.1.el9_8.aarch64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.75.1.el9_8.aarch64.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 3004633
-    checksum: sha256:01301a3a5164e9f9e8bf12a892f6a098035ce067a849077db4e08848df55028b
+    size: 3002765
+    checksum: sha256:f2d7772ba1effb86d83f4369586212c6adba7a9610dddb675424f846517acd61
     name: kernel-headers
-    evr: 5.14.0-687.73.1.el9_8
-    sourcerpm: kernel-5.14.0-687.73.1.el9_8.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.aarch64.rpm
+    evr: 5.14.0-687.75.1.el9_8
+    sourcerpm: kernel-5.14.0-687.75.1.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.aarch64.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 28079667
-    checksum: sha256:3b115f9b720ced3be2dc617351bf6b7aa2a973fc87150715f59beffed50092fc
+    size: 28076442
+    checksum: sha256:db17036b71acb35a37d31891097d606652c2188112bfe76179c68f407383ba0c
     name: openshift-clients
-    evr: 5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9
-    sourcerpm: openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/Packages/a/annobin-12.92-1.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1106184
@@ -3602,13 +3602,13 @@ arches:
     name: cyrus-sasl-lib
     evr: 2.1.27-21.el9
     sourcerpm: cyrus-sasl-2.1.27-21.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dbus-1.12.20-8.el9.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dbus-1.12.20-8.el9_6.1.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 8025
-    checksum: sha256:5178f638660d1699fb06caeeac91f41c07da59b500e94adf2653df892f2cbdf8
+    size: 2949
+    checksum: sha256:e3aa818109633e082c8dddc752530a295ecf6347825883b6e142c5480e1414fa
     name: dbus
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dbus-broker-28-7.el9.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 173303
@@ -3616,13 +3616,13 @@ arches:
     name: dbus-broker
     evr: 28-7.el9
     sourcerpm: dbus-broker-28-7.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dbus-common-1.12.20-8.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dbus-common-1.12.20-8.el9_6.1.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 18551
-    checksum: sha256:298f1cada3cbcef6713098b9925694a0e30e8566f7a5bdbd72384520cf6c8360
+    size: 13512
+    checksum: sha256:fb87071bafeaf82df61c0057f7f008771977c9a1c43bab8bd43ab64d677761f9
     name: dbus-common
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/d/dejavu-sans-fonts-2.37-18.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1383421
@@ -4421,20 +4421,20 @@ arches:
     name: openldap
     evr: 2.6.8-4.el9
     sourcerpm: openldap-2.6.8-4.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.5.aarch64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.6.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 457540
-    checksum: sha256:765f8cffdf7ec307afa4e849edcab6763c17e9ce08331bada94eb83251ebb8d8
+    size: 457888
+    checksum: sha256:48cdbd5c125e28c41beeaf269f250832ff9838fb15d1f8d434227a31c3a94e6a
     name: openssh
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.5.aarch64.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.6.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 700200
-    checksum: sha256:e9c9db920c919e243f8db94950147979da861765cae00532f22c00708b0f3467
+    size: 698296
+    checksum: sha256:23571a2a0c106775eb4632a1dd4908dd914724102ff681a6b37de320338cd3d4
     name: openssh-clients
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/baseos/os/Packages/o/openssl-3.2.2-7.el9_6.4.aarch64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1384704
@@ -4892,10 +4892,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/repodata/8b110563a4402dd460c21342e3125d72f2709ff1dae04a5acd29433ddf535419-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/aarch64/appstream/os/repodata/e67a7a693376dae2e0960f872bbbd1e7c842b3415fab86e85136f1e0a82f22e1-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 51888
-    checksum: sha256:8b110563a4402dd460c21342e3125d72f2709ff1dae04a5acd29433ddf535419
+    size: 53474
+    checksum: sha256:e67a7a693376dae2e0960f872bbbd1e7c842b3415fab86e85136f1e0a82f22e1
 - arch: ppc64le
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.ppc64le.rpm
@@ -4912,20 +4912,20 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.73.1.el9_8.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.75.1.el9_8.ppc64le.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 3028413
-    checksum: sha256:ab6861461ba64731390c24a80bbce460b665f07174964afaf5e6bb4f7fc46110
+    size: 3026533
+    checksum: sha256:fcbda996cd6e00eb2d3858884dd5b5936a6664e79661beb74d9611b502e47633
     name: kernel-headers
-    evr: 5.14.0-687.73.1.el9_8
-    sourcerpm: kernel-5.14.0-687.73.1.el9_8.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.ppc64le.rpm
+    evr: 5.14.0-687.75.1.el9_8
+    sourcerpm: kernel-5.14.0-687.75.1.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.ppc64le.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 28123117
-    checksum: sha256:7eb266293fe2d8cfaf8dd5f94e0dfef270a262e230ac15615ab2dc05062f75db
+    size: 28140161
+    checksum: sha256:6da7518c9c693e92e5924f300dd30d3cbd2451b2bb430731cb28730eeba259bf
     name: openshift-clients
-    evr: 5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9
-    sourcerpm: openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/Packages/a/annobin-12.92-1.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1110088
@@ -8517,13 +8517,13 @@ arches:
     name: cyrus-sasl-lib
     evr: 2.1.27-21.el9
     sourcerpm: cyrus-sasl-2.1.27-21.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dbus-1.12.20-8.el9.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dbus-1.12.20-8.el9_6.1.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 8053
-    checksum: sha256:2fc6ba643a8f1eb9d11987ed1b9c00ecefce1f4a4de2935676c4989d0f4574d6
+    size: 2981
+    checksum: sha256:4c454205e3be0ca5f0f86536dd8dac72bbaf227ed4118b2ae0ec9d65b2e63152
     name: dbus
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dbus-broker-28-7.el9.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 192179
@@ -8531,13 +8531,13 @@ arches:
     name: dbus-broker
     evr: 28-7.el9
     sourcerpm: dbus-broker-28-7.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dbus-common-1.12.20-8.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dbus-common-1.12.20-8.el9_6.1.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 18551
-    checksum: sha256:298f1cada3cbcef6713098b9925694a0e30e8566f7a5bdbd72384520cf6c8360
+    size: 13512
+    checksum: sha256:fb87071bafeaf82df61c0057f7f008771977c9a1c43bab8bd43ab64d677761f9
     name: dbus-common
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/d/dejavu-sans-fonts-2.37-18.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1383421
@@ -9350,20 +9350,20 @@ arches:
     name: openldap
     evr: 2.6.8-4.el9
     sourcerpm: openldap-2.6.8-4.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.5.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.6.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 481146
-    checksum: sha256:f3b523f7570d81a49db2d55af4817624184768d46471dca1be3c0c6588f81f6e
+    size: 481697
+    checksum: sha256:b7157bdf3d43191a60c37d84144e3f8d1dfd780cbcf0525b96eb61c1a6aca173
     name: openssh
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.5.ppc64le.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.6.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 757122
-    checksum: sha256:1752538ae38f30841e4426def4575855e104cffac312ac090a979cc2918603aa
+    size: 758043
+    checksum: sha256:1a46f4525266793ecb12a51a210bee7d619348545133426fb855e155e8e23710
     name: openssh-clients
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/baseos/os/Packages/o/openssl-3.2.2-7.el9_6.4.ppc64le.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1409165
@@ -9821,10 +9821,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/repodata/07df5b6b39135695af3d8a6a5adf1d6388691f8381bc07c8d00d6149ed6fb7bd-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/ppc64le/appstream/os/repodata/c8b92bf2e517437343b2090d20a3bdde2b8d65d490935d4ee8dab2c8b5c9bbd5-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 50870
-    checksum: sha256:07df5b6b39135695af3d8a6a5adf1d6388691f8381bc07c8d00d6149ed6fb7bd
+    size: 54114
+    checksum: sha256:c8b92bf2e517437343b2090d20a3bdde2b8d65d490935d4ee8dab2c8b5c9bbd5
 - arch: s390x
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.s390x.rpm
@@ -9841,20 +9841,20 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.73.1.el9_8.s390x.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.75.1.el9_8.s390x.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 3034617
-    checksum: sha256:31d8f2db9bfa9a5ddcc70876b7ec9e49bbeaa4cacfdeef9df114e99e874c8a52
+    size: 3032925
+    checksum: sha256:775b82be1392e0072bab9db5fdb450c011aa3432acfccaeab0ec66796a7b55e7
     name: kernel-headers
-    evr: 5.14.0-687.73.1.el9_8
-    sourcerpm: kernel-5.14.0-687.73.1.el9_8.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.s390x.rpm
+    evr: 5.14.0-687.75.1.el9_8
+    sourcerpm: kernel-5.14.0-687.75.1.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.s390x.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 30042972
-    checksum: sha256:e6f094f5e004afe7c967e031078af5d0ed4c189b748a4dd99984821342ad1827
+    size: 30036502
+    checksum: sha256:05b51e9f91f089367bf48b743fe36607ed6068ea2188e586516b435518fd6522
     name: openshift-clients
-    evr: 5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9
-    sourcerpm: openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/Packages/a/annobin-12.92-1.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1108217
@@ -13474,13 +13474,13 @@ arches:
     name: cyrus-sasl-lib
     evr: 2.1.27-21.el9
     sourcerpm: cyrus-sasl-2.1.27-21.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dbus-1.12.20-8.el9.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dbus-1.12.20-8.el9_6.1.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 8049
-    checksum: sha256:2b1f317d07953d2aefad77f3d285376dc049063f677056d723ff15ca1e7738cb
+    size: 2977
+    checksum: sha256:550efff188a95e3f6d5896fc540e18981e6b69712badab233a3fe3052e3bc4ce
     name: dbus
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dbus-broker-28-7.el9.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 169208
@@ -13488,13 +13488,13 @@ arches:
     name: dbus-broker
     evr: 28-7.el9
     sourcerpm: dbus-broker-28-7.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dbus-common-1.12.20-8.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dbus-common-1.12.20-8.el9_6.1.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 18551
-    checksum: sha256:298f1cada3cbcef6713098b9925694a0e30e8566f7a5bdbd72384520cf6c8360
+    size: 13512
+    checksum: sha256:fb87071bafeaf82df61c0057f7f008771977c9a1c43bab8bd43ab64d677761f9
     name: dbus-common
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/d/dejavu-sans-fonts-2.37-18.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1383421
@@ -14251,20 +14251,20 @@ arches:
     name: openldap
     evr: 2.6.8-4.el9
     sourcerpm: openldap-2.6.8-4.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.5.s390x.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.6.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 453118
-    checksum: sha256:0bbe8559aaf29122acd69854a6f97fa24365d5bcd37da52685177d95ad09ae79
+    size: 453744
+    checksum: sha256:610940f1a622168a47a568854ebc2754237128c49d218e7202f45d19c12c4e16
     name: openssh
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.5.s390x.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.6.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 682544
-    checksum: sha256:d1e35efab06bce3d4c104f7992923bad466d17fafb0761fc92a7de1cae2a54d4
+    size: 683827
+    checksum: sha256:126185668a01ebc41c5f7caddf189b7ac33f41475b4d559f3791f584aabd3982
     name: openssh-clients
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/baseos/os/Packages/o/openssl-3.2.2-7.el9_6.4.s390x.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1393672
@@ -14722,10 +14722,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/repodata/385349bce9c3ac3c142683abfeb13270d0eab1b603f71689f2e05d7e18b1a3b2-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/s390x/appstream/os/repodata/c9f18c75f0ae1a08ed2ecc1408460cd02ee190142b2120b727da04c6a122e62f-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 52397
-    checksum: sha256:385349bce9c3ac3c142683abfeb13270d0eab1b603f71689f2e05d7e18b1a3b2
+    size: 53407
+    checksum: sha256:c9f18c75f0ae1a08ed2ecc1408460cd02ee190142b2120b727da04c6a122e62f
 - arch: x86_64
   packages:
   - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhelai/3.5/os/Packages/l/libsndfile-1.2.2-6.el9ai.x86_64.rpm
@@ -14742,20 +14742,20 @@ arches:
     name: ninja-build
     evr: 1.11.1-9.el9ai
     sourcerpm: ninja-build-1.11.1-9.el9ai.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.73.1.el9_8.x86_64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/k/kernel-headers-5.14.0-687.75.1.el9_8.x86_64.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 3043909
-    checksum: sha256:acc19d671c854c5eabc2341043c30ede0a3dc74828555c8f68417c1d0c7ae1b5
+    size: 3042229
+    checksum: sha256:67d4c9eb96510c66d8d3474414cf549133984bf49a054cb705bd94590c3dc43c
     name: kernel-headers
-    evr: 5.14.0-687.73.1.el9_8
-    sourcerpm: kernel-5.14.0-687.73.1.el9_8.src.rpm
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.x86_64.rpm
+    evr: 5.14.0-687.75.1.el9_8
+    sourcerpm: kernel-5.14.0-687.75.1.el9_8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/5.0/os/Packages/o/openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.x86_64.rpm
     repoid: rhocp-5.0-for-rhel-9-x86_64-rpms
-    size: 31317267
-    checksum: sha256:a1f25ae909383434bfd83d1da0815ff5344977831f76df39dd24bad67ffea06e
+    size: 31331174
+    checksum: sha256:80f2b843e3c875c69ff637dd9053ba1d2f39bc56fb564e4e873cad9140323da2
     name: openshift-clients
-    evr: 5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9
-    sourcerpm: openshift-clients-5.0.0-202612012359.p2.g4cf66c9.assembly.stream.el9.src.rpm
+    evr: 5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9
+    sourcerpm: openshift-clients-5.0.0-202612110958.p2.g3e165b4.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/Packages/a/annobin-12.92-1.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
     size: 1106759
@@ -18347,13 +18347,13 @@ arches:
     name: cyrus-sasl-lib
     evr: 2.1.27-21.el9
     sourcerpm: cyrus-sasl-2.1.27-21.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dbus-1.12.20-8.el9.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dbus-1.12.20-8.el9_6.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 8073
-    checksum: sha256:96b1daa4de0a635ab760a8431fb005022bb7cb48d2d1d3ec9a8adb1798c0e10e
+    size: 3001
+    checksum: sha256:7de3fcdd1819b3edf651d8cd03584bad48f23c3236399f88037e7f979966cbd8
     name: dbus
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dbus-broker-28-7.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 179634
@@ -18361,13 +18361,13 @@ arches:
     name: dbus-broker
     evr: 28-7.el9
     sourcerpm: dbus-broker-28-7.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-8.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-8.el9_6.1.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 18551
-    checksum: sha256:298f1cada3cbcef6713098b9925694a0e30e8566f7a5bdbd72384520cf6c8360
+    size: 13512
+    checksum: sha256:fb87071bafeaf82df61c0057f7f008771977c9a1c43bab8bd43ab64d677761f9
     name: dbus-common
-    evr: 1:1.12.20-8.el9
-    sourcerpm: dbus-1.12.20-8.el9.src.rpm
+    evr: 1:1.12.20-8.el9_6.1
+    sourcerpm: dbus-1.12.20-8.el9_6.1.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/d/dejavu-sans-fonts-2.37-18.el9.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1383421
@@ -19187,20 +19187,20 @@ arches:
     name: openldap
     evr: 2.6.8-4.el9
     sourcerpm: openldap-2.6.8-4.el9.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.5.x86_64.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/o/openssh-8.7p1-45.el9_6.6.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 468585
-    checksum: sha256:a4917f8f5a5e2f649a1f78536a6551a50bfbba7080243db20cc7475809f13de6
+    size: 469343
+    checksum: sha256:ea50638c5fb0cd46114ed9a6b5a84a7b135d5a9b10bdeceb7d651b2e1e0be16d
     name: openssh
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.5.x86_64.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/o/openssh-clients-8.7p1-45.el9_6.6.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
-    size: 731042
-    checksum: sha256:813dba16a7d2a6efcdfcd0e7fcd81fec05d1603d942b03950db05225967d985c
+    size: 732090
+    checksum: sha256:31f0a003e30cfdb5f31e6097d11d4944a4976c273579ee3a6291cde04018ddc4
     name: openssh-clients
-    evr: 8.7p1-45.el9_6.5
-    sourcerpm: openssh-8.7p1-45.el9_6.5.src.rpm
+    evr: 8.7p1-45.el9_6.6
+    sourcerpm: openssh-8.7p1-45.el9_6.6.src.rpm
   - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/baseos/os/Packages/o/openssl-3.2.2-7.el9_6.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-eus-rpms
     size: 1407118
@@ -19658,7 +19658,7 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
-  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/repodata/ea4327810c3794fae97dccf95e69c25a405acb3fb3067a73f85026d98b28d918-modules.yaml.gz
+  - url: https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os/repodata/9bec6edb79cd0b6a711dbc8b3d573a99295b3846732205a0178e0da3cffda25a-modules.yaml.gz
     repoid: rhel-9-for-x86_64-appstream-eus-rpms
-    size: 51879
-    checksum: sha256:ea4327810c3794fae97dccf95e69c25a405acb3fb3067a73f85026d98b28d918
+    size: 53308
+    checksum: sha256:9bec6edb79cd0b6a711dbc8b3d573a99295b3846732205a0178e0da3cffda25a
