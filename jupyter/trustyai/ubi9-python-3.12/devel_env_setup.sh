@@ -15,10 +15,7 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
     # *-eus-*-source-rpms (…/eus/rhel9/9/…/repomd.xml) during devel package installs.
     DNF_NO_EUS=(--disablerepo='*eus*')
     if command -v subscription-manager &> /dev/null; then
-        while read -r repo_id; do
-            [[ -n "${repo_id}" ]] || continue
-            subscription-manager repos --disable="${repo_id}" || true
-        done < <(subscription-manager repos --list 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
+        subscription-manager repos --disable='*-eus-*' || true
         subscription-manager repos \
             --enable="rhel-9-for-${ARCH}-baseos-rpms" \
             --enable="rhel-9-for-${ARCH}-appstream-rpms" \

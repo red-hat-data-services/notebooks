@@ -58,16 +58,11 @@ def main():
         if command -v subscription-manager &> /dev/null; then
           subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
           # RHEL 9.9 Konflux entitlements enable *-eus-* repos whose CDN paths 404
-          # (…/eus/rhel9/9/…/repomd.xml). Disable *all* EUS repos (binary + source
-          # + debug), not only currently enabled ones — later steps can refresh
-          # metadata for disabled-but-listed source repos and still 404.
-          # Then enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not
-          # left with only RHEL AI + ubi9-security-tools.repo (includepkgs),
-          # which filters perl via exclude filtering. Texlive pins --releasever.
-          while read -r repo_id; do
-            [[ -n "${repo_id}" ]] || continue
-            subscription-manager repos --disable="${repo_id}" || true
-          done < <(subscription-manager repos --list 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
+          # (…/eus/rhel9/9/…/repomd.xml). Wildcard-disable all EUS repos, then
+          # enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not left
+          # with only RHEL AI + ubi9-security-tools.repo (includepkgs), which
+          # filters perl via exclude filtering. Texlive pins --releasever.
+          subscription-manager repos --disable='*-eus-*' || true
           _rh_arch="$(uname -m)"
           subscription-manager repos \
             --enable="rhel-9-for-${_rh_arch}-baseos-rpms" \

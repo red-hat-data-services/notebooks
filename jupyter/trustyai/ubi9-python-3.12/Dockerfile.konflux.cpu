@@ -98,16 +98,11 @@ set -Eeuxo pipefail
 if command -v subscription-manager &> /dev/null; then
   subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
   # RHEL 9.9 Konflux entitlements enable *-eus-* repos whose CDN paths 404
-  # (…/eus/rhel9/9/…/repomd.xml). Disable *all* EUS repos (binary + source
-  # + debug), not only currently enabled ones — later steps can refresh
-  # metadata for disabled-but-listed source repos and still 404.
-  # Then enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not
-  # left with only RHEL AI + ubi9-security-tools.repo (includepkgs),
-  # which filters perl via exclude filtering. Texlive pins --releasever.
-  while read -r repo_id; do
-    [[ -n "${repo_id}" ]] || continue
-    subscription-manager repos --disable="${repo_id}" || true
-  done < <(subscription-manager repos --list 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
+  # (…/eus/rhel9/9/…/repomd.xml). Wildcard-disable all EUS repos, then
+  # enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not left
+  # with only RHEL AI + ubi9-security-tools.repo (includepkgs), which
+  # filters perl via exclude filtering. Texlive pins --releasever.
+  subscription-manager repos --disable='*-eus-*' || true
   _rh_arch="$(uname -m)"
   subscription-manager repos \
     --enable="rhel-9-for-${_rh_arch}-baseos-rpms" \
@@ -336,6 +331,10 @@ fi
 UV_LINK_MODE=copy uv pip install --no-cache git+https://github.com/microsoft/debugpy.git@v$(grep -A1 '\"debugpy\"' ./pylock.toml | grep -Eo '\b[0-9\.]+\b')
 # change ownership to default user (all packages were installed as root and has root:root ownership
 chown -R 1001:0 /opt/app-root/
+# Apply OpenShift-friendly perms in this layer. Doing chmod/fix-permissions in a
+# later USER 1001 RUN copy-ups the whole site-packages tree (incl. torch) and
+# OOMs GHA runners ("no space left on device" writing libtorch_cpu.so).
+fix-permissions /opt/app-root -P
 EOF
 
 USER 1001
@@ -354,7 +353,6 @@ cp /opt/app-root/bin/utils/jupyter_server_config.py /opt/app-root/etc/jupyter
 jupyter labextension disable "@jupyterlab/apputils-extension:announcements"
 # Apply JupyterLab addons
 /opt/app-root/bin/utils/addons/apply.sh
-# Fix permissions to support pip in Openshift environments
-chmod -R g+w /opt/app-root/lib/python3.12/site-packages
-fix-permissions /opt/app-root -P
+# Only touch paths created/updated in this thin layer (not all of site-packages).
+chmod -R g+w /opt/app-root/runtimes /opt/app-root/etc/jupyter /opt/app-root/share/jupyter
 EOF
