@@ -51,14 +51,10 @@ def sanity_check(dockerfile: pathlib.Path, replacements: dict[str, str]):
 
 
 def main():
+    # Shared helper: scripts/disable_eus_repos.sh (refresh + disable EUS + enable non-EUS).
     subscription_manager_register_refresh = textwrap.dedent(r"""
-        RUN /bin/bash <<'EOF'
-        # If we have a Red Hat subscription prepared, refresh it
-        set -Eeuxo pipefail
-        if command -v subscription-manager &> /dev/null; then
-          subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
-        fi
-        EOF
+        COPY scripts/disable_eus_repos.sh /tmp/disable_eus_repos.sh
+        RUN chmod +x /tmp/disable_eus_repos.sh && /tmp/disable_eus_repos.sh
     """)
 
     replacements = {
@@ -103,7 +99,9 @@ def main():
             # Solution: --best --skip-broken does not work either, so use --nobest
             RUN /bin/bash <<'EOF'
             set -Eeuxo pipefail
-            dnf -y upgrade --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+            # Exclude ucx*: AppStream UCX rebuilds against CUDA 13 and breaks
+            # RHAI CUDA 12 bases (libcudart.so.13 not found for /lib64/ucx/*).
+            dnf -y upgrade --disablerepo='*eus*' --exclude='ucx*' --exclude='libucx*' --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
             dnf clean all -y
             EOF
 

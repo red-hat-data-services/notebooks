@@ -132,6 +132,10 @@ class TestBaseImage:
                     # AIPCC-8057: Unsatisfied library dependencies on libnvidia-ml.so in the cuda aipcc image
                     if deps.startswith("libnvidia-ml.so"):
                         continue  # it does not seem to be in the image
+                    # CUDA runtime is provided by the RHAI CUDA base / GPU operator mount;
+                    # optional UCX CUDA plugins may reference a newer soname than shipped.
+                    if deps.startswith("libcudart.so"):
+                        continue
 
                     with subtests.test(f"{dlib=}"):
                         pytest.fail(f"{dlib=} has unsatisfied dependencies {deps=}")

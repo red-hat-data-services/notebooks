@@ -11,12 +11,22 @@ ARCH=$(uname -m)
 
 if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
     CURDIR=$(pwd)
+    # whl-cache stage does not run the shared upgrade fragment; reuse the same
+    # helper (sibling COPY or /tmp from Dockerfile fragments).
+    DNF_NO_EUS=(--disablerepo='*eus*')
+    _disable_eus="$(dirname "${BASH_SOURCE[0]}")/disable_eus_repos.sh"
+    [[ -f "${_disable_eus}" ]] || _disable_eus=/tmp/disable_eus_repos.sh
+    if [[ -f "${_disable_eus}" ]]; then
+        bash "${_disable_eus}"
+    else
+        echo "WARNING: disable_eus_repos.sh not found; dnf may hit EUS CDN 404s" >&2
+    fi
 
     # Install development packages shared by the IBM architectures.
-    dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+    dnf "${DNF_NO_EUS[@]}" install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
     if [[ "${ARCH}" == "s390x" ]]; then
-        dnf clean all
-        dnf install -y dnf-plugins-core
+        dnf "${DNF_NO_EUS[@]}" clean all
+        dnf "${DNF_NO_EUS[@]}" install -y dnf-plugins-core
         if command -v subscription-manager &> /dev/null; then
             subscription-manager repos --enable "codeready-builder-for-rhel-9-${ARCH}-rpms"
         else
@@ -24,7 +34,7 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
         fi
     fi
 
-    dnf install -y gcc gcc-c++ gcc-gfortran make cmake ninja-build \
+    dnf "${DNF_NO_EUS[@]}" install -y gcc gcc-c++ gcc-gfortran make cmake ninja-build \
         autoconf automake libtool pkg-config \
         python3.12-devel python3-devel pybind11-devel openssl-devel \
         fribidi-devel lcms2-devel patchelf \
@@ -33,10 +43,10 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
         git tar wget unzip
 
     if [[ "${ARCH}" == "ppc64le" ]]; then
-        dnf install -y gcc-toolset-13 gcc-toolset-13-libatomic-devel
+        dnf "${DNF_NO_EUS[@]}" install -y gcc-toolset-13 gcc-toolset-13-libatomic-devel
         source /opt/rh/gcc-toolset-13/enable
     else
-        dnf install -y openblas-devel
+        dnf "${DNF_NO_EUS[@]}" install -y openblas-devel
         export CFLAGS="-O3"
         export CXXFLAGS="-O3"
     fi

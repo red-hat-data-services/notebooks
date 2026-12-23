@@ -173,7 +173,7 @@ RUN dnf install -y nodejs npm tar && dnf clean all
 # Install useful OS packages; oc from mirror.openshift.com client tarball (not RPM).
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf install -y tar perl mesa-libGL 'skopeo >= 2:1.22.2-8.el9_8'
+dnf --disablerepo='*eus*' install -y tar perl mesa-libGL 'skopeo >= 2:1.22.2-8.el9_8'
 dnf clean all
 rm -rf /var/cache/dnf
 # Install the oc client
@@ -189,7 +189,7 @@ EOF
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 if [[ $(uname -m) == "ppc64le" ]] || [[ $(uname -m) == "s390x" ]]; then
-    dnf install -y openblas-threads
+    dnf --disablerepo='*eus*' install -y openblas-threads
     dnf clean all
 fi
 EOF
@@ -242,7 +242,7 @@ PACKAGES=(
     # nss_wrapper: required by generate_container_user (LD_PRELOAD=libnss_wrapper.so)
     nss_wrapper
 )
-dnf install -y "${PACKAGES[@]}"
+dnf --disablerepo='*eus*' install -y "${PACKAGES[@]}"
 dnf clean all
 rm -rf /var/cache/dnf
 EOF
@@ -288,7 +288,7 @@ ENV NGINX_CONFIGURATION_PATH=${APP_ROOT}/etc/nginx.d \
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 PACKAGES=(bind-utils nginx nginx-mod-stream nginx-mod-http-perl)
-dnf install -y --setopt=tsflags=nodocs "${PACKAGES[@]}"
+dnf --disablerepo='*eus*' install -y --setopt=tsflags=nodocs "${PACKAGES[@]}"
 rpm -V "${PACKAGES[@]}"
 dnf -y clean all --enablerepo='*'
 EOF

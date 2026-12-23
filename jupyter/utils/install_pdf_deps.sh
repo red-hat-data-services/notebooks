@@ -50,7 +50,14 @@ gmp
 libffi
 )
 
-if ! dnf install -y "${PACKAGES[@]}"; then
+# Texlive lives on RHEL AppStream. On RHEL 9.9 Konflux builds, EUS CDN paths 404
+# and the rolling non-EUS AppStream view may not expose these RPMs, so pin to 9.8
+# and keep EUS disabled. Also enable non-EUS CodeReady Builder when available.
+if command -v subscription-manager &> /dev/null; then
+    subscription-manager repos --enable="codeready-builder-for-rhel-9-${_arch}-rpms" 2>/dev/null || true
+fi
+_dnf_pdf_args=(--disablerepo='*eus*' --releasever=9.8)
+if ! dnf "${_dnf_pdf_args[@]}" install -y "${PACKAGES[@]}"; then
     echo "ERROR: Failed to install texlive/pandoc runtime RPMs." >&2
     echo "AppStream texlive packages require a subscribed RHEL/UBI build or c9s AppStream." >&2
     echo "Unsubscribed UBI-only template builds are tracked in" >&2
