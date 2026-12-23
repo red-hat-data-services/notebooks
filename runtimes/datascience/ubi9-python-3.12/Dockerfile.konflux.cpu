@@ -37,15 +37,16 @@ set -Eeuxo pipefail
 if command -v subscription-manager &> /dev/null; then
   subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
   # RHEL 9.9 Konflux entitlements enable *-eus-* repos whose CDN paths 404
-  # (…/eus/rhel9/9/…/repomd.xml). Disable EUS and enable non-EUS BaseOS /
-  # AppStream — otherwise RHAI CUDA/ROCm bases are left with only RHEL AI
-  # plus ubi9-security-tools.repo (includepkgs=skopeo/poppler), and dnf
-  # reports "All matches were filtered out by exclude filtering" for perl.
-  # Texlive installs also pin --releasever when needed.
+  # (…/eus/rhel9/9/…/repomd.xml). Disable *all* EUS repos (binary + source
+  # + debug), not only currently enabled ones — later steps can refresh
+  # metadata for disabled-but-listed source repos and still 404.
+  # Then enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not
+  # left with only RHEL AI + ubi9-security-tools.repo (includepkgs),
+  # which filters perl via exclude filtering. Texlive pins --releasever.
   while read -r repo_id; do
     [[ -n "${repo_id}" ]] || continue
     subscription-manager repos --disable="${repo_id}" || true
-  done < <(subscription-manager repos --list-enabled 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
+  done < <(subscription-manager repos --list 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
   _rh_arch="$(uname -m)"
   subscription-manager repos \
     --enable="rhel-9-for-${_rh_arch}-baseos-rpms" \
@@ -59,7 +60,9 @@ EOF
 # Solution: --best --skip-broken does not work either, so use --nobest
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-dnf -y upgrade --disablerepo='*eus*' --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
+# Exclude ucx*: AppStream UCX rebuilds against CUDA 13 and breaks
+# RHAI CUDA 12 bases (libcudart.so.13 not found for /lib64/ucx/*).
+dnf -y upgrade --disablerepo='*eus*' --exclude='ucx*' --exclude='libucx*' --refresh --nobest --skip-broken --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0
 dnf clean all -y
 EOF
 

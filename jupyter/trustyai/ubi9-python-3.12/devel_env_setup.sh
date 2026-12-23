@@ -11,12 +11,25 @@ ARCH=$(uname -m)
 
 if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
     CURDIR=$(pwd)
+    # whl-cache stage does not run the shared EUS-disable fragment; avoid 404s on
+    # *-eus-*-source-rpms (…/eus/rhel9/9/…/repomd.xml) during devel package installs.
+    DNF_NO_EUS=(--disablerepo='*eus*')
+    if command -v subscription-manager &> /dev/null; then
+        while read -r repo_id; do
+            [[ -n "${repo_id}" ]] || continue
+            subscription-manager repos --disable="${repo_id}" || true
+        done < <(subscription-manager repos --list 2>/dev/null | awk -F': ' '/^Repo ID: / && $2 ~ /eus/ {print $2}')
+        subscription-manager repos \
+            --enable="rhel-9-for-${ARCH}-baseos-rpms" \
+            --enable="rhel-9-for-${ARCH}-appstream-rpms" \
+            || true
+    fi
 
     # Install development packages shared by the IBM architectures.
-    dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+    dnf "${DNF_NO_EUS[@]}" install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
     if [[ "${ARCH}" == "s390x" ]]; then
-        dnf clean all
-        dnf install -y dnf-plugins-core
+        dnf "${DNF_NO_EUS[@]}" clean all
+        dnf "${DNF_NO_EUS[@]}" install -y dnf-plugins-core
         if command -v subscription-manager &> /dev/null; then
             subscription-manager repos --enable "codeready-builder-for-rhel-9-${ARCH}-rpms"
         else
@@ -24,7 +37,7 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
         fi
     fi
 
-    dnf install -y gcc gcc-c++ gcc-gfortran make cmake ninja-build \
+    dnf "${DNF_NO_EUS[@]}" install -y gcc gcc-c++ gcc-gfortran make cmake ninja-build \
         autoconf automake libtool pkg-config \
         python3.12-devel python3-devel pybind11-devel openssl-devel \
         fribidi-devel lcms2-devel patchelf \
@@ -33,10 +46,10 @@ if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
         git tar wget unzip
 
     if [[ "${ARCH}" == "ppc64le" ]]; then
-        dnf install -y gcc-toolset-13 gcc-toolset-13-libatomic-devel
+        dnf "${DNF_NO_EUS[@]}" install -y gcc-toolset-13 gcc-toolset-13-libatomic-devel
         source /opt/rh/gcc-toolset-13/enable
     else
-        dnf install -y openblas-devel
+        dnf "${DNF_NO_EUS[@]}" install -y openblas-devel
         export CFLAGS="-O3"
         export CXXFLAGS="-O3"
     fi
