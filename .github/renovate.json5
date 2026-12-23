@@ -6,7 +6,7 @@
 //
 // MintMaker ON (remote @ base branch):
 //   - opendatahub-io/notebooks @ main
-//   - red-hat-data-services/notebooks @ rhoai-2.25, rhoai-3.3, rhoai-3.4
+//   - red-hat-data-services/notebooks @ rhoai-2.25, rhoai-3.3, rhoai-3.5
 // MintMaker OFF:
 //   - opendatahub-io/notebooks @ stable, candidate, legacy poc branches (release-data may
 //     still list them until an ops MR removes them — packageRules gate PR creation)
@@ -182,9 +182,9 @@
       enabled: false,
     },
     {
-      description: "RHDS supported release branches only (rhoai-2.25, rhoai-3.3, rhoai-3.4, rhoai-3.5)",
+      description: "RHDS supported release branches only (rhoai-2.25, rhoai-3.3, rhoai-3.5)",
       matchRepositories: ["red-hat-data-services/notebooks"],
-      matchBaseBranches: ["rhoai-2.25", "rhoai-3.3", "rhoai-3.4", "rhoai-3.5"],
+      matchBaseBranches: ["rhoai-2.25", "rhoai-3.3", "rhoai-3.5"],
       enabled: true,
     },
     {
@@ -368,6 +368,17 @@
       // matchDepTypes: ["uses-with"],  // do NOT add — PR dry-runs still hit branch
       // update failure with this set; Cilium uses package name + pinDigests only
       pinDigests: false,
+    },
+    {
+      // fullsend is upgraded by changing fullsend_ref in repos.yaml and running
+      // `fullsend repos install`, which rewrites the fullsend workflow files and
+      // .fullsend/config.yaml from the new version's templates. A bump of the
+      // `uses:` pin alone leaves those files, repos.yaml and the agent source
+      // pins in repos.yaml on different fullsend versions.
+      description: "Do not bump fullsend-ai/fullsend; upgrade it through repos.yaml and the fullsend installer",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["fullsend-ai/fullsend"],
+      enabled: false,
     },
   ],
 
