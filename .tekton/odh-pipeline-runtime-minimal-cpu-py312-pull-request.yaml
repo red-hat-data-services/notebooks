@@ -10,16 +10,12 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     pipelinesascode.tekton.dev/on-cel-expression: |
       konflux_cluster == "stone-prod-p02"
+      && event == "pull_request"
       && target_branch == "rhoai-2.25"
-      && (
-        (event == "issue_comment" && body.matches("(?m)^/(build-konflux|build-runtime-minimal-cpu)(\\s|$)"))
-        || (
-          event == "pull_request"
-          && !("manifests/base/params-latest.env".pathChanged())
-          && ( "runtimes/minimal/ubi9-python-3.12/**".pathChanged() ||
-          ".tekton/odh-pipeline-runtime-minimal-cpu-py312-pull-request.yaml".pathChanged() )
-        )
-      )
+      && !("manifests/base/params-latest.env".pathChanged())
+      && ( "runtimes/minimal/ubi9-python-3.12/**".pathChanged() ||
+      ".tekton/odh-pipeline-runtime-minimal-cpu-py312-pull-request.yaml".pathChanged() )
+    pipelinesascode.tekton.dev/on-comment: "^/(build-konflux|build-runtime-minimal-cpu)"
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
   labels:
     appstudio.openshift.io/application: automation

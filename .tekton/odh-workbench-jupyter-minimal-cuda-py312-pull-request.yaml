@@ -10,18 +10,14 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     pipelinesascode.tekton.dev/on-cel-expression: |
       konflux_cluster == "stone-prod-p02"
+      && event == "pull_request"
       && target_branch == "rhoai-2.25"
-      && (
-        (event == "issue_comment" && body.matches("(?m)^/(build-konflux|build-minimal-cuda)(\\s|$)"))
-        || (
-          event == "pull_request"
-          && !("manifests/base/params-latest.env".pathChanged())
-          && ( ".tekton/odh-workbench-jupyter-minimal-cuda-py312-pull-request.yaml".pathChanged() ||
-          "jupyter/utils/**".pathChanged() ||
-          "jupyter/minimal/ubi9-python-3.12/**".pathChanged() ||
-          "cuda/**".pathChanged() )
-        )
-      )
+      && !("manifests/base/params-latest.env".pathChanged())
+      && ( ".tekton/odh-workbench-jupyter-minimal-cuda-py312-pull-request.yaml".pathChanged() ||
+      "jupyter/utils/**".pathChanged() ||
+      "jupyter/minimal/ubi9-python-3.12/**".pathChanged() ||
+      "cuda/**".pathChanged() )
+    pipelinesascode.tekton.dev/on-comment: "^/(build-konflux|build-minimal-cuda)"
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
   labels:
     appstudio.openshift.io/application: automation
