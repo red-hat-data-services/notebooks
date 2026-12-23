@@ -52,24 +52,8 @@ USER root
 ARG TARGETARCH
 
 ### BEGIN upgrade first to avoid fixable vulnerabilities
-RUN /bin/bash <<'EOF'
-# If we have a Red Hat subscription prepared, refresh it
-set -Eeuxo pipefail
-if command -v subscription-manager &> /dev/null; then
-  subscription-manager identity &>/dev/null && subscription-manager refresh || echo "No identity, skipping refresh."
-  # RHEL 9.9 Konflux entitlements enable *-eus-* repos whose CDN paths 404
-  # (…/eus/rhel9/9/…/repomd.xml). Wildcard-disable all EUS repos, then
-  # enable non-EUS BaseOS/AppStream so RHAI CUDA/ROCm bases are not left
-  # with only RHEL AI + ubi9-security-tools.repo (includepkgs), which
-  # filters perl via exclude filtering. Texlive pins --releasever.
-  subscription-manager repos --disable='*-eus-*' || true
-  _rh_arch="$(uname -m)"
-  subscription-manager repos \
-    --enable="rhel-9-for-${_rh_arch}-baseos-rpms" \
-    --enable="rhel-9-for-${_rh_arch}-appstream-rpms" \
-    || true
-fi
-EOF
+COPY scripts/disable_eus_repos.sh /tmp/disable_eus_repos.sh
+RUN chmod +x /tmp/disable_eus_repos.sh && /tmp/disable_eus_repos.sh
 
 # Problem: The operation would result in removing the following protected packages: systemd
 #  (try to add '--allowerasing' to command line to replace conflicting packages or '--skip-broken' to skip uninstallable packages)

@@ -11,15 +11,15 @@ ARCH=$(uname -m)
 
 if [[ "${ARCH}" == "ppc64le" || "${ARCH}" == "s390x" ]]; then
     CURDIR=$(pwd)
-    # whl-cache stage does not run the shared EUS-disable fragment; avoid 404s on
-    # *-eus-*-source-rpms (…/eus/rhel9/9/…/repomd.xml) during devel package installs.
+    # whl-cache stage does not run the shared upgrade fragment; reuse the same
+    # helper (sibling COPY or /tmp from Dockerfile fragments).
     DNF_NO_EUS=(--disablerepo='*eus*')
-    if command -v subscription-manager &> /dev/null; then
-        subscription-manager repos --disable='*-eus-*' || true
-        subscription-manager repos \
-            --enable="rhel-9-for-${ARCH}-baseos-rpms" \
-            --enable="rhel-9-for-${ARCH}-appstream-rpms" \
-            || true
+    _disable_eus="$(dirname "${BASH_SOURCE[0]}")/disable_eus_repos.sh"
+    [[ -f "${_disable_eus}" ]] || _disable_eus=/tmp/disable_eus_repos.sh
+    if [[ -f "${_disable_eus}" ]]; then
+        bash "${_disable_eus}"
+    else
+        echo "WARNING: disable_eus_repos.sh not found; dnf may hit EUS CDN 404s" >&2
     fi
 
     # Install development packages shared by the IBM architectures.
