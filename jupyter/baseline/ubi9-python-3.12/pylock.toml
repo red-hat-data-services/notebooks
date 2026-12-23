@@ -750,11 +750,19 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/5a/6c/0d41e03cfe2040e
 
 [[packages]]
 name = "jupyterlab-git"
-version = "0.51.4"
+version = "0.55.0"
 marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
 index = "https://pypi.org/simple"
-sdist = { url = "https://files.pythonhosted.org/packages/37/40/00b0e9f414463f90828b8a30f7a968c73fd50a963b62dac67afe97f96da0/jupyterlab_git-0.51.4.tar.gz", upload-time = 2026-01-05T08:10:21Z, size = 14474620, hashes = { sha256 = "fc5a9d53a7034da12df8e33f1f40864e5fcbf001eeb78948de30fea47579bfcc" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/73/17/aa650652295046a572c28658da2f828233ffa78db92b6b107d9efcc65cde/jupyterlab_git-0.51.4-py3-none-any.whl", upload-time = 2026-01-05T08:10:18Z, size = 369099, hashes = { sha256 = "b49ce4a69ec22a9a265c447ff08442ee0efc533d9f109eb76b5d735f33f4e510" } }]
+sdist = { url = "https://files.pythonhosted.org/packages/c4/9b/2fe4bb6fdc260215d1c6fc7e763952b3b840f723280c1d1dc8557b420a09/jupyterlab_git-0.55.0.tar.gz", upload-time = 2026-10-07T12:26:26Z, size = 20862, hashes = { sha256 = "b631ee1476aa9d9c7dc1bc3909593dfbc788ca1fd04e079d21d7688ecfc1d0d7" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d0/94/02d2feabedf1cfd01b69485c695de63437e8c1b60fde9d1d8b18141b0bbe/jupyterlab_git-0.55.0-py3-none-any.whl", upload-time = 2026-10-07T12:26:24Z, size = 11739, hashes = { sha256 = "07521392cb2cee183a04701409984efee16f29811532be9f497ee581eada7743" } }]
+
+[[packages]]
+name = "jupyterlab-git-core"
+version = "0.55.0"
+marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
+index = "https://pypi.org/simple"
+sdist = { url = "https://files.pythonhosted.org/packages/3e/e3/3f8c339194f6c849a1be6f400fbb212e82de9f70c2f3a09fff84aa23461a/jupyterlab_git_core-0.55.0.tar.gz", upload-time = 2026-10-07T12:26:31Z, size = 334477, hashes = { sha256 = "7a9b00e6fc901c2b39b710e3cf45251d6b855565a45cbd06ff09e3401836f251" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/7c/7d/8d0e715aceb9d78dbaa68d5629e5d37d851b7bbddf99fca77c92e3bcf26b/jupyterlab_git_core-0.55.0-py3-none-any.whl", upload-time = 2026-10-07T12:26:28Z, size = 670241, hashes = { sha256 = "cd3c3bb1db78d67aa61318d5c0cacfdb0e8f81b654e89cb8ebdc4bf8a37138ed" } }]
 
 [[packages]]
 name = "jupyterlab-lsp"

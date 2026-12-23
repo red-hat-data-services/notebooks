@@ -7,6 +7,9 @@
 # CVE-2026-156093/94/98-105/107 (RHAI-155626 et al.): force past odh-elyra's
 # jupyterlab<4.6.dev0 cap (the previous <4.6 override is superseded).
 jupyterlab>=4.6.7
+# CVE-2026-54527/54528 (jupyterlab-git RCE): force past odh-elyra's
+# jupyterlab-git<0.52.dev0 cap; 0.54.x supports jupyterlab 4.5-4.7.
+jupyterlab-git>=0.54.0
 
 # RHAIENG-7790: pandas 2.3.x cannot unpickle its own data (RHOAIENG-99347).
 # 3.0.6 is fixed, but feast and mlflow cap pandas<3, so every image stays on 2.2.3.

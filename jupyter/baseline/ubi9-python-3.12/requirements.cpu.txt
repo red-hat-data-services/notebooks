@@ -227,8 +227,10 @@ jupyter-server-terminals==0.5.4 ; (implementation_name == 'cpython' and platform
     --hash=sha256:55be353fc74a80bc7f3b20e6be50a55a61cd525626f578dcb66a5708e2007d14
 jupyterlab==4.7.0 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
     --hash=sha256:90370f33a822029fb5729f40a392883088b416cad3ad4611f44893b87cd20f39
-jupyterlab-git==0.51.4 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
-    --hash=sha256:b49ce4a69ec22a9a265c447ff08442ee0efc533d9f109eb76b5d735f33f4e510
+jupyterlab-git==0.55.0 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
+    --hash=sha256:07521392cb2cee183a04701409984efee16f29811532be9f497ee581eada7743
+jupyterlab-git-core==0.55.0 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
+    --hash=sha256:cd3c3bb1db78d67aa61318d5c0cacfdb0e8f81b654e89cb8ebdc4bf8a37138ed
 jupyterlab-lsp==5.1.1 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
     --hash=sha256:9af980888230907432028ebd96068997d4336aef9850e7f81c3492f2e808bf80
 jupyterlab-pygments==0.3.0 ; (implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux') \
