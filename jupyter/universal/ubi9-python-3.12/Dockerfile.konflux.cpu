@@ -11,6 +11,12 @@ FROM registry.access.redhat.com/ubi9/go-toolset:1.27.5-1797913595@sha256:e4d929b
 
 USER 0
 
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 # Mongocli source: git submodule at prefetch-input/mongocli (Konflux gomod prefetch).
 COPY prefetch-input/mongocli /tmp/mongocli-src
 
@@ -43,6 +49,12 @@ WORKDIR /opt/app-root/bin
 
 # hadolint ignore=DL3002
 USER 0
+
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
 RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
