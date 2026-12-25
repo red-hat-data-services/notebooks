@@ -57,6 +57,10 @@ override-dependencies = [
     # AIPCC images stay on protobuf==6.31.1 (AIPCC-13675: UPB segfault on s390x
     # for 6.33.0–7.34.x). This image installs protobuf only on x86_64/aarch64.
     "protobuf>=6.33.5,<7.0; sys_platform == 'linux' and (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64'))",
+    # CVE-2026-54527 (critical, RCE) / CVE-2026-54528 (high): odh-elyra 4.x caps
+    # jupyterlab-git<0.52.dev0; 0.54.1 is compatible with jupyterlab 4.5-4.7.
+    # Same arch markers as the direct dep so ppc64le/s390x stay unaffected.
+    "jupyterlab-git>=0.54.0; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')",
 ]
 
 [tool.uv.sources]

@@ -29,10 +29,10 @@ spec:
         # language=json
         opendatahub.io/notebook-python-dependencies: |
           [
-            {"name": "JupyterLab", "version": "4.5"},
+            {"name": "JupyterLab", "version": "4.7"},
             {"name": "ROCm-PyTorch", "version": "2.12"},
-            {"name": "Tensorboard", "version": "2.20"},
-            {"name": "Boto3", "version": "1.44"},
+            {"name": "Tensorboard", "version": "2.21"},
+            {"name": "Boto3", "version": "1.45"},
             {"name": "Kafka-Python-ng", "version": "2.2"},
             {"name": "Kfp", "version": "2.18"},
             {"name": "Matplotlib", "version": "3.11"},
@@ -44,7 +44,7 @@ spec:
             {"name": "PyMongo", "version": "4.20"},
             {"name": "Pyodbc", "version": "5.5"},
             {"name": "Codeflare-SDK", "version": "0.40"},
-            {"name": "Feast", "version": "0.67"},
+            {"name": "Feast", "version": "0.69"},
             {"name": "Sklearn-onnx", "version": "1.20"},
             {"name": "Psycopg", "version": "3.3"},
             {"name": "MySQL Connector/Python", "version": "26.10"},

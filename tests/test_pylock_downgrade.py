@@ -63,8 +63,12 @@ TRACKED_PACKAGES_CANONICAL: frozenset[str] = frozenset(packaging.utils.canonical
 # Locked versions that are an intentional step down from the PR base.
 # RHAIENG-7790: pandas 2.3.x cannot unpickle its own data (RHOAIENG-99347).
 # 3.0.6 is fixed, but feast and mlflow cap pandas<3, so every image stays on 2.2.3.
+# RHAI-155626 et al.: the jupyterlab>=4.6.7 CVE floor cannot coexist with odh-elyra 5.x
+# on public PyPI (5.0.4 caps jupyterlab~=4.5.0). RH-index images ship patched 5.0.4
+# builds, but the public-index jupyter/baseline image falls back to odh-elyra 4.3.3.
 _INTENTIONAL_DOWNGRADES: dict[str, str] = {
     "pandas": "2.2.3",
+    "odh-elyra": "4.3.3",
 }
 
 
