@@ -17,6 +17,7 @@ Tracked by [RHAIENG-7730](https://redhat.atlassian.net/browse/RHAIENG-7730).
 - RPMs and Python packages install from Cachi2 prefetch inputs.
 - Python install uses `requirements.${PYLOCK_FLAVOR}.txt` with
   `--no-index --find-links /prefetch/output/deps/pip` (no public PyPI at build time).
+  The CPU Dockerfile also accepts the legacy `/cachi2/output` mount used by the RHOAI 3.7 pipeline.
 - **Same RH-index lock** for ODH and RHOAI (`uv.lock.d/pylock.cpu.toml`); only the
   base image and RPM prefetch variant differ.
 - **Multi-arch (Path B)**: Konflux builds all four Linux arches; JupyterLab /
