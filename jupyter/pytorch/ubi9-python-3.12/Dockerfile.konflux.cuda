@@ -16,6 +16,12 @@ ARG PYTORCH_SOURCE_CODE=jupyter/pytorch/ubi9-python-3.12
 
 USER 0
 
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 COPY prefetch-input/mongocli /tmp/mongocli-src
 WORKDIR /tmp/mongocli-src
 
@@ -41,6 +47,12 @@ WORKDIR /opt/app-root/bin
 
 USER 0
 
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
@@ -64,6 +76,12 @@ ARG MINIMAL_SOURCE_CODE=jupyter/minimal/ubi9-python-3.12
 ARG PYTORCH_SOURCE_CODE=jupyter/pytorch/ubi9-python-3.12
 
 USER 0
+
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
 
 WORKDIR /opt/app-root/bin
 
