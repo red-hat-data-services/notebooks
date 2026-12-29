@@ -14,6 +14,12 @@ WORKDIR /opt/app-root/bin
 
 # hadolint ignore=DL3002
 USER 0
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 
 RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -42,6 +48,12 @@ COPY --chown=1001:0 ${PYTORCH_SOURCE_CODE}/requirements.${PYLOCK_FLAVOR}.txt ./r
 COPY --chown=1001:0 ${PYTORCH_SOURCE_CODE}/utils ./utils/
 
 USER 0
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 
 COPY --chown=1001:0 prefetch-input/elyra-v4.3.1/elyra/kfp/bootstrapper.py /opt/app-root/bin/utils/bootstrapper.py
 
