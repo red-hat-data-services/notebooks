@@ -34,6 +34,12 @@ FROM ${BASE_IMAGE} AS rpm-base
 
 # hadolint ignore=DL3002
 USER root
+# RHOAI 3.7 still mounts Hermeto output at /cachi2/output. Keep the native
+# /prefetch/output mount when present (including local hermetic builds).
+RUN if [ ! -d /prefetch/output ] && [ -d /cachi2/output ]; then \
+        mkdir -p /prefetch && ln -s /cachi2/output /prefetch/output; \
+    fi
+
 WORKDIR /root
 
 ENV HOME=/root
