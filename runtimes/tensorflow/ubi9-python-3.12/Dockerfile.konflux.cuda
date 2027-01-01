@@ -15,7 +15,7 @@ WORKDIR /opt/app-root/bin
 # hadolint ignore=DL3002
 USER 0
 
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 COPY prefetch-input/odh/rpms.lock.yaml /dev/null
@@ -53,7 +53,7 @@ set -Eeuxo pipefail
 echo "Installing software and packages"
 python3 -m pip install --no-index \
     --no-deps --no-cache-dir \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirement ./requirements.txt
 
 # uv and uvx are only needed while building the image.

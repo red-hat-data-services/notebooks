@@ -78,7 +78,7 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
     # setup-offline-binaries.sh from the RHOAI Python wheel), the binary is copied from
     # there; otherwise the script falls back to downloading the prebuilt v13.0.0-13.
     RIPGREP_PATCHED="${CODESERVER_SOURCE_PREFETCH}/ripgrep/postinstall.js"
-    RIPGREP_TGZ=$(find /cachi2/output/deps/npm -name "*ripgrep*.tgz" -type f 2>/dev/null | head -1)
+    RIPGREP_TGZ=$(find /prefetch/output/deps/npm -name "*ripgrep*.tgz" -type f 2>/dev/null | head -1)
     if [[ -n "${RIPGREP_TGZ}" && -f "${RIPGREP_PATCHED}" ]]; then
         echo "Patching @vscode/ripgrep: overwrite with ${RIPGREP_PATCHED}"
         tmpdir=$(mktemp -d)
@@ -91,7 +91,7 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
             jq 'del(.packages["node_modules/@vscode/ripgrep"].integrity)' "$lock" > /tmp/lock-ripgrep.json && mv /tmp/lock-ripgrep.json "$lock"
         done
     elif [[ -z "${RIPGREP_TGZ}" ]]; then
-        echo "WARNING: @vscode/ripgrep tarball not found in /cachi2/output/deps/npm/"
+        echo "WARNING: @vscode/ripgrep tarball not found in /prefetch/output/deps/npm/"
     elif [[ ! -f "${RIPGREP_PATCHED}" ]]; then
         echo "WARNING: ripgrep postinstall not found at ${RIPGREP_PATCHED}"
     fi
@@ -102,7 +102,7 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
     # which fails in hermetic builds. arm64/amd64 succeed because the bundled binary
     # is found before any download is attempted.
     AGENT_BROWSER_PATCHED="${CODESERVER_SOURCE_PREFETCH}/agent-browser/postinstall.js"
-    AGENT_BROWSER_TGZ=$(find /cachi2/output/deps/npm -name "agent-browser-*.tgz" -type f 2>/dev/null | head -1)
+    AGENT_BROWSER_TGZ=$(find /prefetch/output/deps/npm -name "agent-browser-*.tgz" -type f 2>/dev/null | head -1)
     if [[ -n "${AGENT_BROWSER_TGZ}" && -f "${AGENT_BROWSER_PATCHED}" ]]; then
         echo "Patching agent-browser: overwrite with ${AGENT_BROWSER_PATCHED}"
         tmpdir=$(mktemp -d)
@@ -114,14 +114,14 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
             lib/vscode/package-lock.json > /tmp/lock-agent-browser.json \
             && mv /tmp/lock-agent-browser.json lib/vscode/package-lock.json
     elif [[ -z "${AGENT_BROWSER_TGZ}" ]]; then
-        echo "WARNING: agent-browser tarball not found in /cachi2/output/deps/npm/"
+        echo "WARNING: agent-browser tarball not found in /prefetch/output/deps/npm/"
     elif [[ ! -f "${AGENT_BROWSER_PATCHED}" ]]; then
         echo "WARNING: agent-browser postinstall not found at ${AGENT_BROWSER_PATCHED}"
     fi
 
     if [[ "$ARCH" == "ppc64le" || "$ARCH" == "s390x" ]]; then
         # Try to patch the cached tarball (remove postinstall from its package.json)
-        VSCE_TGZ=$(find /cachi2/output/deps/npm -name "*vsce-sign*.tgz" -type f 2>/dev/null | head -1)
+        VSCE_TGZ=$(find /prefetch/output/deps/npm -name "*vsce-sign*.tgz" -type f 2>/dev/null | head -1)
         if [[ -n "${VSCE_TGZ}" ]]; then
             echo "Patching vsce-sign: removing postinstall for ${ARCH} (${VSCE_TGZ})"
             tmpdir=$(mktemp -d)
@@ -131,9 +131,9 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
             tar czf "${VSCE_TGZ}" -C "$tmpdir" package
             rm -rf "$tmpdir"
         else
-            echo "WARNING: vsce-sign tarball not found in /cachi2/output/deps/npm/"
-            echo "  Searched: find /cachi2/output/deps/npm -name '*vsce-sign*.tgz'"
-            find /cachi2/output/deps/npm -name "*vsce*" -type f 2>/dev/null || true
+            echo "WARNING: vsce-sign tarball not found in /prefetch/output/deps/npm/"
+            echo "  Searched: find /prefetch/output/deps/npm -name '*vsce-sign*.tgz'"
+            find /prefetch/output/deps/npm -name "*vsce*" -type f 2>/dev/null || true
         fi
         # Tell npm not to run vsce-sign's postinstall (hasInstallScript=false) and
         # strip integrity so npm accepts the modified tarball if found above.
